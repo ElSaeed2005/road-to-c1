@@ -15,6 +15,7 @@ type Props = {
     saved: { ready: boolean; message: string };
     toggle: (key: string) => void;
     finishDay: (day: Day) => void;
+    extraHours?: number;
 };
 
 function TaskRow({ task, index, day, done, toggle }: {
@@ -85,7 +86,7 @@ function doneMinutes(done: Record<string, boolean>): number {
     return total;
 }
 
-export function TodayView({ today, done, saved, toggle, finishDay }: Props) {
+export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 0 }: Props) {
     if (today < 1) {
         return <Group label="لسه" heading="الخطة بتبدأ ١٢ ديسمبر ٢٠٢٦">
             <Paragraph>ارجع تاني أول يوم في الخطة.</Paragraph>
@@ -107,7 +108,7 @@ export function TodayView({ today, done, saved, toggle, finishDay }: Props) {
     const minutesLeft = day.tasks.reduce((sum, t, i) => (done[`${day.n}:${i}`] ? sum : sum + t.min), 0);
     const streak = streakOf(done, today);
     const dayPct = Math.round((checked / total) * 100);
-    const hoursDone = doneMinutes(done) / 60;
+    const hoursDone = doneMinutes(done) / 60 + extraHours;
     const planMinutes = DAYS.reduce((sum, d) => sum + dayMinutes(d), 0);
     const overallPct = planMinutes ? Math.round((doneMinutes(done) / planMinutes) * 100) : 0;
 
