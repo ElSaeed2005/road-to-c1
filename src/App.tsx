@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Closing, FileCard, Header, Link, Route, Routes, TextLink, useLocalState } from '@instinct/files';
 import { DAYS, Day, TOTAL, ar, dayIndex, todayISO } from './lib';
 import { BACKEND_NOTION_URL, DRIVE_URL, YALLA_LABEL, YALLA_URL } from './config';
@@ -9,7 +9,8 @@ import { NotesView } from './notes';
 import { AppsView } from './apps';
 import { BackgroundPanel, backgroundUrl } from './backgrounds';
 import { BackendCard, BackendView, isBackendDay } from './backend';
-import { cairoWeekday } from './supabase';
+import { cairoWeekday, type ProgressRow } from './supabase';
+import { useProgressSync } from './sync';
 import { TopBar } from './topbar';
 import { AmbienceOverlay, ExperiencePanel, useAmbience, type Ambience } from './experience';
 
@@ -17,6 +18,8 @@ const PROFILES = [
     { id: 'mohamed', name: 'محمد' },
     { id: 'ayman', name: 'أيمن' },
 ];
+
+const PROFILE_NAME: Record<string, string> = { mohamed: 'محمد', ayman: 'أيمن' };
 
 export function App() {
     const [today, setToday] = useState<number>(() => dayIndex(todayISO()));
@@ -121,6 +124,88 @@ export function App() {
     const done = isAyman ? doneAyman : doneMohamed;
     const setDone = isAyman ? setDoneAyman : setDoneMohamed;
     const saved = isAyman ? savedAyman : savedMohamed;
+
+    const myName = isAyman ? PROFILE_NAME.ayman : PROFILE_NAME.mohamed;
+    const rows = useMemo<ProgressRow[]>(() => {
+        const out: ProgressRow[] = [];
+        const byDay = new Map<number, string[]>();
+        Object.keys(done).forEach((key) => {
+            if (!done[key]) return;
+            const parts = key.split(':');
+            const n = Number(parts[0]);
+            if (!n || !DAYS[n - 1]) return;
+            if (parts.length === 2) {
+                if (!byDay.has(n)) byDay.set(n, []);
+                byDay.get(n)!.push(parts[1]);
+            } else {
+                byDay.set(n, DAYS[n - 1].tasks.map((_, i) => String(i)));
+            }
+        });
+        byDay.forEach((list, n) => {
+            const day = DAYS[n - 1];
+            out.push({
+                user_name: myName,
+                day: day.date,
+                track: 'english',
+                tasks_done: list.slice().sort((a, b) => Number(a) - Number(b)),
+                tasks_total: day.tasks.length,
+            });
+        });
+        Object.keys(backendDone).forEach((dateIso) => {
+            if (!backendDone[dateIso]) return;
+            out.push({ user_name: myName, day: dateIso, track: 'backend', tasks_done: ['0'], tasks_total: 1 });
+        });
+        return out;
+    }, [done, backendDone, myName]);
+    const sync = useProgressSync(rows, saved.ready);
+
+    const mergedSig = useRef('');
+    useEffect(() => {
+        if (!sync.remote.length || !savedMohamed.ready || !savedAyman.ready) return;
+        const sig = JSON.stringify(sync.remote.map((r) => [r.user_name, r.day, r.track, (r.tasks_done || []).slice().sort()]));
+        if (sig === mergedSig.current) return;
+        mergedSig.current = sig;
+        const m: Record<string, boolean> = { ...doneMohamed };
+        const a: Record<string, boolean> = { ...doneAyman };
+        const bm: Record<string, boolean> = { ...backendMohamed };
+        const ba: Record<string, boolean> = { ...backendAyman };
+        let mChanged = false, aChanged = false, bmChanged = false, baChanged = false;
+        sync.remote.forEach((r) => {
+            const mineM = r.user_name === PROFILE_NAME.mohamed;
+            const mineA = r.user_name === PROFILE_NAME.ayman;
+            if (!mineM && !mineA) return;
+            if (r.track === 'backend') {
+                const target = mineM ? bm : ba;
+                if (!target[r.day]) {
+                    target[r.day] = true;
+                    if (mineM) bmChanged = true; else baChanged = true;
+                }
+                return;
+            }
+            const day = DAYS.find((d) => d.date === r.day);
+            if (!day) return;
+            const target = mineM ? m : a;
+            (r.tasks_done || []).forEach((idx) => {
+                const key = `${day.n}:${idx}`;
+                if (!target[key]) {
+                    target[key] = true;
+                    if (mineM) mChanged = true; else aChanged = true;
+                }
+            });
+        });
+        if (mChanged) setDoneMohamed(m);
+        if (aChanged) setDoneAyman(a);
+        if (bmChanged) setBackendMohamed(bm);
+        if (baChanged) setBackendAyman(ba);
+    }, [sync.remote, doneMohamed, doneAyman, backendMohamed, backendAyman, savedMohamed.ready, savedAyman.ready, setDoneMohamed, setDoneAyman, setBackendMohamed, setBackendAyman]);
+
+    const syncText = sync.status === 'loading'
+        ? 'بيجيب التقدم المشترك…'
+        : sync.status === 'saving'
+            ? 'بيحفظ على السيرفر…'
+            : sync.status === 'offline'
+                ? `أوفلاين · ${ar(sync.queued)} في الطابور وهيتزامن لوحده`
+                : `متزامن · آخر حفظ ${sync.at}`;
 
     const toggle = (key: string) => {
         if (!saved.ready) return;
@@ -238,6 +323,13 @@ export function App() {
                         onClick={() => { if (savedSettings.ready) setTheme(theme === 'light' ? 'dark' : 'light'); }}
                     >{theme === 'light' ? 'وضع دارك' : 'وضع فاتح'}</button>
                 </div>
+            </div>
+            <div className={`enpl-sync is-${sync.status}`} role="status" aria-live="polite">
+                <span className="enpl-sync-dot" aria-hidden="true" />
+                <span className="enpl-sync-text">{syncText}</span>
+                {sync.status === 'offline'
+                    ? <button type="button" className="enpl-sync-retry" onClick={() => { void sync.refresh(); }}>جرّب تاني</button>
+                    : null}
             </div>
             {expOpen ? <ExperiencePanel
                 state={{
