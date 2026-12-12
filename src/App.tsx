@@ -61,6 +61,23 @@ export function App() {
     const [backendAyman, setBackendAyman, savedBackendAyman] = useLocalState<Record<string, boolean>>('enpl.backend.ayman.v1', {});
 
     useEffect(() => {
+        if (document.getElementById('enpl-favicon')) return;
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
+            + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+            + '<stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#6366f1"/>'
+            + '</linearGradient></defs>'
+            + '<rect width="64" height="64" rx="16" fill="url(#g)"/>'
+            + '<text x="32" y="43" font-family="ui-monospace,Menlo,monospace" font-size="26" font-weight="900"'
+            + ' fill="#0b1220" text-anchor="middle">\u00a21</text></svg>';
+        const link = document.createElement('link');
+        link.id = 'enpl-favicon';
+        link.rel = 'icon';
+        link.type = 'image/svg+xml';
+        link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+        document.head.appendChild(link);
+    }, []);
+
+    useEffect(() => {
         if (document.getElementById('enpl-fonts')) return;
         const pre = document.createElement('link');
         pre.rel = 'preconnect';
@@ -260,18 +277,6 @@ export function App() {
     };
 
     const extraControls = <>
-        <button
-            type="button"
-            className={`enpl-chip${mode === 'meditation' ? ' is-on' : ''}`}
-            aria-pressed={mode === 'meditation'}
-            onClick={() => setSettings({ ...settings, mode: mode === 'meditation' ? 'normal' : 'meditation' })}
-        >وضع التأمل</button>
-        <button
-            type="button"
-            className={`enpl-chip${mode === 'comfort' ? ' is-on' : ''}`}
-            aria-pressed={mode === 'comfort'}
-            onClick={() => setSettings({ ...settings, mode: mode === 'comfort' ? 'normal' : 'comfort' })}
-        >وضع الرفاهية</button>
         <button type="button" className="enpl-chip" onClick={() => setBgOpen((v) => !v)}>خلفية طبيعية</button>
         <button type="button" className="enpl-chip" onClick={() => customBgInput.current && customBgInput.current.click()}>
             {customBg ? 'تغيير الخلفية الخاصة' : 'خلفية خاصة'}
@@ -311,10 +316,6 @@ export function App() {
         <AmbienceOverlay ambience={ambience} />
         <div className="enpl-root">
             <TopBar onSessionMinutes={setSessionHours}>{extraControls}</TopBar>
-            <div className="enpl-brand">
-                <span className="enpl-brand-mark">A2 → C1</span>
-                <span className="enpl-brand-meta">٢٣٢ يوم · ساعتين ونص كل يوم</span>
-            </div>
             <Header
                 title="خطة الإنجليزي: من A2 لـ C1"
                 fact={fact}
