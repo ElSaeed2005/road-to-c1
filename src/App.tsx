@@ -10,7 +10,7 @@ import { AppsView } from './apps';
 import { BackgroundPanel, backgroundUrl } from './backgrounds';
 import { BackendCard, BackendView, isBackendDay } from './backend';
 import { cairoWeekday, type ProgressRow } from './supabase';
-import { useProgressSync } from './sync';
+import { readStamps, useProgressSync } from './sync';
 import { PeerSection } from './peer';
 import { TopBar } from './topbar';
 import { AmbienceOverlay, ExperiencePanel, useAmbience, type Ambience } from './experience';
@@ -156,6 +156,21 @@ export function App() {
         Object.keys(backendDone).forEach((dateIso) => {
             if (!backendDone[dateIso]) return;
             out.push({ user_name: myName, day: dateIso, track: 'backend', tasks_done: ['0'], tasks_total: 1 });
+        });
+        /* days we already wrote to the server but have since cleared locally:
+           send an empty row so the server does not keep the old marks */
+        const present = new Set(out.map((r) => `${r.day}|${r.track}`));
+        Object.keys(readStamps()).forEach((key) => {
+            const [who, day, track] = key.split('|');
+            if (who !== myName || !day || !track) return;
+            if (present.has(`${day}|${track}`)) return;
+            if (track === 'english') {
+                const d = DAYS.find((x) => x.date === day);
+                if (!d) return;
+                out.push({ user_name: myName, day, track: 'english', tasks_done: [], tasks_total: d.tasks.length });
+            } else {
+                out.push({ user_name: myName, day, track: 'backend', tasks_done: [], tasks_total: 1 });
+            }
         });
         return out;
     }, [done, backendDone, myName]);
