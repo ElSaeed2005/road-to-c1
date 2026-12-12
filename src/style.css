@@ -539,3 +539,53 @@ html.enpl-light, body.enpl-light {
     .enpl-srcs, .enpl-apps, .enpl-cps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .enpl-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
+
+/* ---------------------------------------------------------------
+   Motion: soft entrance, staggered cards, counting numbers, filling bar.
+   Everything is switched off for prefers-reduced-motion.
+   --------------------------------------------------------------- */
+@keyframes enpl-rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes enpl-pop {
+    0%   { transform: scale(0.55); opacity: 0.3; }
+    60%  { transform: scale(1.14); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes enpl-cell-in {
+    from { opacity: 0; transform: scale(0.5); }
+    to   { opacity: 1; transform: none; }
+}
+
+.enpl-root .enpl-brand { animation: enpl-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.enpl-root .enpl-quote { animation: enpl-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+.enpl-root .enpl-hero { animation: enpl-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 90ms both; }
+.enpl-root .enpl-heat { animation: enpl-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 150ms both; }
+.enpl-root .file-group { animation: enpl-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+.enpl-root .enpl-cp,
+.enpl-root .enpl-src,
+.enpl-root .enpl-app { animation: enpl-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+.enpl-root .enpl-task { animation: enpl-rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.enpl-tasks > .enpl-task:nth-child(1) { animation-delay: 180ms; }
+.enpl-tasks > .enpl-task:nth-child(2) { animation-delay: 240ms; }
+.enpl-tasks > .enpl-task:nth-child(3) { animation-delay: 300ms; }
+.enpl-tasks > .enpl-task:nth-child(4) { animation-delay: 360ms; }
+.enpl-tasks > .enpl-task:nth-child(5) { animation-delay: 420ms; }
+.enpl-tasks > .enpl-task:nth-child(6) { animation-delay: 480ms; }
+.enpl-tasks > .enpl-task:nth-child(7) { animation-delay: 540ms; }
+
+.enpl-task.is-done .enpl-check { animation: enpl-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.enpl-heat-cell { animation: enpl-cell-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.enpl-bar-fill { transition: width 900ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease; }
+.enpl-bgpanel { animation: enpl-rise 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .enpl-root *,
+    .enpl-heat-cell,
+    .enpl-bgpanel {
+        animation: none !important;
+        transition: none !important;
+    }
+}
