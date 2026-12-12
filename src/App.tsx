@@ -10,6 +10,7 @@ import { AppsView } from './apps';
 import { BackgroundPanel, backgroundUrl } from './backgrounds';
 import { BackendCard, BackendView, isBackendDay } from './backend';
 import { cairoWeekday } from './supabase';
+import { TopBar } from './topbar';
 
 const PROFILES = [
     { id: 'mohamed', name: 'محمد' },
@@ -34,6 +35,7 @@ export function App() {
     const bgBy: Record<string, string> = (settings && settings.bgBy) || {};
     const background: string = bgBy[profile] || '';
     const [bgOpen, setBgOpen] = useState(false);
+    const [sessionHours, setSessionHours] = useState(0);
     const setProfile = (id: string) => setSettings({ ...settings, profile: id });
     const setTheme = (t: string) => setSettings({ ...settings, theme: t });
     const setBackground = (id: string) => setSettings({ ...settings, bgBy: { ...bgBy, [profile]: id } });
@@ -116,6 +118,7 @@ export function App() {
 
     return <FileCard lang="ar" dir="rtl">
         <div className="enpl-root">
+            <TopBar onSessionMinutes={setSessionHours} />
             <div className="enpl-brand">
                 <span className="enpl-brand-mark">A2 → C1</span>
                 <span className="enpl-brand-meta">٢٣٢ يوم · ساعتين ونص كل يوم</span>
