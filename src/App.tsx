@@ -7,6 +7,7 @@ import { PlanView } from './planview';
 import { SourcesView } from './sources';
 import { NotesView } from './notes';
 import { AppsView } from './apps';
+import { BackgroundPanel, backgroundUrl } from './backgrounds';
 
 const PROFILES = [
     { id: 'mohamed', name: 'محمد' },
@@ -28,8 +29,12 @@ export function App() {
     const [settings, setSettings, savedSettings] = useLocalState<any>('enpl.settings.v2', { profile: 'mohamed', theme: 'dark' });
     const profile: string = (settings && settings.profile) || 'mohamed';
     const theme: string = (settings && settings.theme) || 'dark';
+    const bgBy: Record<string, string> = (settings && settings.bgBy) || {};
+    const background: string = bgBy[profile] || '';
+    const [bgOpen, setBgOpen] = useState(false);
     const setProfile = (id: string) => setSettings({ ...settings, profile: id });
     const setTheme = (t: string) => setSettings({ ...settings, theme: t });
+    const setBackground = (id: string) => setSettings({ ...settings, bgBy: { ...bgBy, [profile]: id } });
     const [doneMohamed, setDoneMohamed, savedMohamed] = useLocalState<Record<string, boolean>>('enpl.done.mohamed.v1', {});
     const [doneAyman, setDoneAyman, savedAyman] = useLocalState<Record<string, boolean>>('enpl.done.ayman.v1', {});
 
@@ -46,6 +51,20 @@ export function App() {
         document.head.appendChild(pre);
         document.head.appendChild(link);
     }, []);
+
+    useEffect(() => {
+        const url = backgroundUrl(background);
+        const root = document.body;
+        if (url) {
+            const img = new Image();
+            img.src = url;
+            root.style.setProperty('--enpl-bg', `url("${url}")`);
+            root.classList.add('enpl-has-bg');
+        } else {
+            root.style.removeProperty('--enpl-bg');
+            root.classList.remove('enpl-has-bg');
+        }
+    }, [background]);
 
     useEffect(() => {
         const light = theme === 'light';
@@ -100,13 +119,26 @@ export function App() {
                         onClick={() => { if (savedSettings.ready) setProfile(p.id); }}
                     >{p.name}</button>)}
                 </div>
-                <button
-                    type="button"
-                    className="enpl-theme"
-                    aria-pressed={theme !== 'light'}
-                    onClick={() => { if (savedSettings.ready) setTheme(theme === 'light' ? 'dark' : 'light'); }}
-                >{theme === 'light' ? 'وضع دارك' : 'وضع فاتح'}</button>
+                <div className="enpl-controls-end">
+                    <button
+                        type="button"
+                        className={`enpl-theme${bgOpen ? ' is-open' : ''}`}
+                        aria-expanded={bgOpen}
+                        onClick={() => setBgOpen((v) => !v)}
+                    >خلفيات</button>
+                    <button
+                        type="button"
+                        className="enpl-theme"
+                        aria-pressed={theme !== 'light'}
+                        onClick={() => { if (savedSettings.ready) setTheme(theme === 'light' ? 'dark' : 'light'); }}
+                    >{theme === 'light' ? 'وضع دارك' : 'وضع فاتح'}</button>
+                </div>
             </div>
+            {bgOpen ? <BackgroundPanel
+                value={background}
+                onPick={(id) => { if (savedSettings.ready) setBackground(id); }}
+                onClose={() => setBgOpen(false)}
+            /> : null}
             <Routes>
                 <Route path="/" element={<TodayView today={today} done={done} saved={saved} toggle={toggle} finishDay={finishDay} />} />
                 <Route path="/plan" element={<PlanView today={today} done={done} />} />
