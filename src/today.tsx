@@ -1,7 +1,7 @@
 import React from 'react';
 import { Callout, Caption, FileButton, Group, Paragraph, TextLink } from '@instinct/files';
 import {
-    DAYS, Day, PHASE_LABEL, SKILL_AR, TOTAL, ar, checkpointOf, dayMinutes, isDayDone,
+    DAYS, Day, END, PHASE_LABEL, SKILL_AR, TOTAL, ar, arIsoDate, checkpointOf, dayMinutes, isDayDone,
     longDate, phaseOf, sourceById, streakOf, tasksDoneFor,
 } from './lib';
 import { Ar } from './ui';
@@ -9,6 +9,7 @@ import { QUOTES } from './quotes';
 import { Heatmap } from './heatmap';
 import { useCountUp, useFill } from './motion';
 import { BACKEND_NOTION_URL } from './config';
+import { START } from './lib';
 import { backendSession } from './backend';
 
 type Props = {
@@ -122,13 +123,15 @@ function doneMinutes(done: Record<string, boolean>): number {
 
 export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 0, backend = null }: Props) {
     if (today < 1) {
-        return <Group label="لسه" heading="الخطة بتبدأ ١٢ ديسمبر ٢٠٢٦">
-            <Paragraph>ارجع تاني أول يوم في الخطة.</Paragraph>
+        return <Group label="لسه" heading={`الخطة بتبدأ ${arIsoDate(START)}`}>
+            <Paragraph>النهاردة يوم راحة: مفيش مهام، ومفيش حاجة بتتحسب عليك، لا ستريك ولا غرامة.</Paragraph>
+            <Paragraph>الخطة بتبدأ بكرة بيوم ١ من {TOTAL}، والتايمر فوق شغال عادي لو عايز تبدأ بدري.</Paragraph>
+            <Caption>الصفحة بتقلب لوحدها بعد نص الليل، وهتلاقي مهام يوم ١ جاهزة.</Caption>
         </Group>;
     }
     if (today > TOTAL) {
         return <Group label="خلصت" heading="الخطة خلصت">
-            <Paragraph>آخر يوم كان ٣١ يوليو ٢٠٢٧. اعمل امتحان C1 Advanced كامل عشان تعرف وصلت فين.</Paragraph>
+            <Paragraph>آخر يوم كان {arIsoDate(END)}. اعمل امتحان C1 Advanced كامل عشان تعرف وصلت فين.</Paragraph>
             <Caption>{ar(Math.round(doneMinutes(done) / 60))} ساعة مسجلة من {ar(Math.round(DAYS.reduce((s, d) => s + dayMinutes(d), 0) / 60))}.</Caption>
         </Group>;
     }
