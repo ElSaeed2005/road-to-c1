@@ -103,3 +103,12 @@ export function tasksDoneFor(done: Record<string, boolean>, day: Day): number {
 export function isDayDone(done: Record<string, boolean>, day: Day): boolean {
     return !!done[String(day.n)] || tasksDoneFor(done, day) === day.tasks.length;
 }
+
+const AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+    'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+/** '2026-12-13' -> '١٣ ديسمبر ٢٠٢٦' */
+export function arIsoDate(iso: string): string {
+    const [y, m, d] = iso.split('-').map(Number);
+    return `${ar(d)} ${AR_MONTHS[m - 1]} ${ar(y)}`;
+}
