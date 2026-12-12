@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Closing, FileCard, Header, Link, Route, Routes, TextLink, useLocalState } from '@instinct/files';
 import { DAYS, Day, TOTAL, ar, dayIndex, todayISO } from './lib';
-import { DRIVE_URL } from './config';
+import { BACKEND_NOTION_URL, DRIVE_URL } from './config';
 import { TodayView } from './today';
 import { PlanView } from './planview';
 import { SourcesView } from './sources';
 import { NotesView } from './notes';
 import { AppsView } from './apps';
 import { BackgroundPanel, backgroundUrl } from './backgrounds';
+import { BackendCard, BackendView, isBackendDay } from './backend';
+import { cairoWeekday } from './supabase';
 
 const PROFILES = [
     { id: 'mohamed', name: 'محمد' },
@@ -37,6 +39,8 @@ export function App() {
     const setBackground = (id: string) => setSettings({ ...settings, bgBy: { ...bgBy, [profile]: id } });
     const [doneMohamed, setDoneMohamed, savedMohamed] = useLocalState<Record<string, boolean>>('enpl.done.mohamed.v1', {});
     const [doneAyman, setDoneAyman, savedAyman] = useLocalState<Record<string, boolean>>('enpl.done.ayman.v1', {});
+    const [backendMohamed, setBackendMohamed, savedBackendMohamed] = useLocalState<Record<string, boolean>>('enpl.backend.mohamed.v1', {});
+    const [backendAyman, setBackendAyman, savedBackendAyman] = useLocalState<Record<string, boolean>>('enpl.backend.ayman.v1', {});
 
     useEffect(() => {
         if (document.getElementById('enpl-fonts')) return;
@@ -73,6 +77,18 @@ export function App() {
     }, [theme]);
 
     const isAyman = profile === 'ayman';
+    const backendDone = isAyman ? backendAyman : backendMohamed;
+    const setBackendDone = isAyman ? setBackendAyman : setBackendMohamed;
+    const backendSaved = isAyman ? savedBackendAyman : savedBackendMohamed;
+    const backendToday = todayISO();
+    const backendIsToday = isBackendDay(cairoWeekday());
+    const toggleBackend = () => {
+        if (!backendSaved.ready) return;
+        const next = { ...backendDone };
+        if (next[backendToday]) delete next[backendToday];
+        else next[backendToday] = true;
+        setBackendDone(next);
+    };
     const done = isAyman ? doneAyman : doneMohamed;
     const setDone = isAyman ? setDoneAyman : setDoneMohamed;
     const saved = isAyman ? savedAyman : savedMohamed;
@@ -140,17 +156,25 @@ export function App() {
                 onClose={() => setBgOpen(false)}
             /> : null}
             <Routes>
-                <Route path="/" element={<TodayView today={today} done={done} saved={saved} toggle={toggle} finishDay={finishDay} />} />
+                <Route path="/" element={<>
+                    <TodayView today={today} done={done} saved={saved} toggle={toggle} finishDay={finishDay} />
+                    {backendIsToday ? <BackendCard dateIso={backendToday} done={!!backendDone[backendToday]} onToggle={toggleBackend} /> : null}
+                </>} />
                 <Route path="/plan" element={<PlanView today={today} done={done} />} />
                 <Route path="/sources" element={<SourcesView />} />
                 <Route path="/tools" element={<AppsView />} />
                 <Route path="/notes" element={<NotesView today={today} done={done} />} />
+                <Route path="/backend" element={<BackendView doneDays={backendDone} />} />
             </Routes>
             <div className="enpl-foot">
                 <Link to="/plan">الخطة كاملة</Link>
                 <Link to="/sources">المصادر</Link>
                 <Link to="/tools">الأدوات</Link>
                 <Link to="/notes">نوشن</Link>
+                <Link to="/backend">الباك اند</Link>
+                {BACKEND_NOTION_URL
+                    ? <TextLink href={BACKEND_NOTION_URL}>ملف الباك اند</TextLink>
+                    : <span className="enpl-foot-off">ملف الباك اند · خاص</span>}
                 {DRIVE_URL
                     ? <TextLink href={DRIVE_URL}>تسجيلاتي على درايف</TextLink>
                     : <span className="enpl-foot-off">تسجيلاتي على درايف · خاص</span>}
