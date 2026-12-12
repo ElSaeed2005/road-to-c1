@@ -29,3 +29,21 @@ npm run dev       # للتطوير
 ## المصادر
 
 كل المصادر والأدوات اللي في الخطة مجانية. مفيش حاجة محتاجة اشتراك أو دفع.
+
+## الخلفيات والاعتماد
+
+الصور كلها بترخيص يسمح بالاستخدام العام (Public Domain / CC0 / CC BY)، ومنزّلة جوه الريبو في `public/bg/` مش لينك خارجي.
+اختيار الخلفية بيتحفظ على الجهاز مع البروفايل، وفيه اختيار «بدون خلفية» بيرجع للشكل الأصلي.
+
+| الخلفية | الملف | الترخيص | المصدر |
+| --- | --- | --- | --- |
+| بحر | `ocean.jpg` | CC BY 3.0 — Chi King | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:500px_photo_(188688269).jpeg) |
+| جبال | `mountain.jpg` | CC0 — David Marcu | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Alone_in_the_unspoilt_wilderness_(Unsplash).jpg) |
+| غابة | `forest.jpg` | CC0 — Zed Can77 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Forest_path_surrounded_by_green_trees.jpg) |
+| صحرا | `desert.jpg` | CC0 — Pixel.la Free Stock Photos | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Art-desert-dunes-bw_(23959074279).jpg) |
+| ليل ونجوم | `night.jpg` | Public domain — BLMIdaho | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:A_dazzling_night_sky_near_Blackrock_Canyon,_Idaho_Falls_District_(52308724890).jpg) |
+| بحيرة | `lake.jpg` | CC BY 2.0 — Edna Winti | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2016_366_227_Calm_(29075367355).jpg) |
+| غيوم | `clouds.jpg` | CC0 — غير معروف | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Atmosphere_Sky_Clouds.jpg) |
+| وادي | `valley.jpg` | CC BY 2.0 — Daniel Hartwig | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Green_Valley_State_Park_(51479605422).jpg) |
+
+الصور اتصغّرت لـ1920 بكسل واتضغطت عشان الموقع يفضل خفيف (إجمالي حوالي ٢ ميجا).
