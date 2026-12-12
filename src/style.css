@@ -895,3 +895,11 @@ body.enpl-light .enpl-skill.is-backend { color: #6d28d9; background: rgb(139 92 
 }
 .enpl-task-backend .enpl-tasktitle { color: var(--enpl-text); }
 .enpl-task-backend .enpl-check[aria-pressed="true"] { background: #8b5cf6; border-color: #8b5cf6; }
+
+/* ---- track header above each task list (english vs backend) ---- */
+.enpl-track {
+    display: flex; align-items: center; gap: 8px; margin: 14px 0 8px;
+    padding-bottom: 7px; border-bottom: 1px solid var(--enpl-line);
+}
+.enpl-track.is-backend { border-bottom-color: rgb(139 92 246 / 0.4); }
+.enpl-track-meta { font-size: 10.5px; font-weight: 700; color: var(--enpl-faint); }
