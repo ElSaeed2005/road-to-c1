@@ -67,7 +67,7 @@ function arabicDate(): string {
     return `${AR_DAYS[idx >= 0 ? idx : 0]} ${ar(day)} ${AR_MONTHS[month - 1]} ${ar(year)}`;
 }
 
-export function TopBar({ onSessionMinutes }: { onSessionMinutes: (hours: number) => void }) {
+export function TopBar({ onSessionMinutes, children }: { onSessionMinutes: (hours: number) => void; children?: React.ReactNode }) {
     const [session, setSession] = useState<Session>(readSession);
     const [tick, setTick] = useState(0);
     const lastCommitted = useRef<number>(elapsedOf(readSession()));
@@ -144,5 +144,6 @@ export function TopBar({ onSessionMinutes }: { onSessionMinutes: (hours: number)
             >{session.running ? 'إيقاف' : 'تشغيل'}</button>
             <button type="button" className="enpl-topbar-btn" onClick={reset} aria-label="تصفير">تصفير</button>
         </div>
+        {children ? <div className="enpl-topbar-extra">{children}</div> : null}
     </header>;
 }
