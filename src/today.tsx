@@ -18,7 +18,7 @@ type Props = {
     toggle: (key: string) => void;
     finishDay: (day: Day) => void;
     extraHours?: number;
-    backend?: { dateIso: string; done: boolean; onToggle: () => void } | null;
+    backend?: { dateIso: string; done: boolean; onToggle: () => void; locked: boolean } | null;
 };
 
 function TaskRow({ task, index, day, done, toggle }: {
@@ -57,17 +57,21 @@ function TaskRow({ task, index, day, done, toggle }: {
     </li>;
 }
 
-function BackendTaskRow({ dateIso, done, onToggle }: { dateIso: string; done: boolean; onToggle: () => void }) {
+function BackendTaskRow({ dateIso, done, onToggle, locked }: {
+    dateIso: string; done: boolean; onToggle: () => void; locked: boolean;
+}) {
     const { page, week } = backendSession(dateIso);
-    return <li className={`enpl-task enpl-task-backend${done ? ' is-done' : ''}`}>
+    return <li className={`enpl-task enpl-task-backend${done ? ' is-done' : ''}${locked ? ' is-locked' : ''}`}>
         <button
             type="button"
             className="enpl-check"
             aria-pressed={done}
-            aria-label={done ? 'إلغاء مذاكرة الباك اند' : 'خلصت مذاكرة الباك اند'}
-            onClick={onToggle}
+            disabled={locked}
+            aria-disabled={locked}
+            aria-label={locked ? 'الباك اند مقفول النهاردة' : done ? 'إلغاء مذاكرة الباك اند' : 'خلصت مذاكرة الباك اند'}
+            onClick={() => { if (!locked) onToggle(); }}
         >
-            <span aria-hidden="true">✓</span>
+            <span aria-hidden="true">{locked ? '🔒' : '✓'}</span>
         </button>
         <div className="enpl-taskbody">
             <div className="enpl-taskhead">
@@ -79,6 +83,7 @@ function BackendTaskRow({ dateIso, done, onToggle }: { dateIso: string; done: bo
             <ul className="enpl-links enpl-files">
                 <li><TextLink href={BACKEND_NOTION_URL}>افتح ملف الباك اند على نوشن</TextLink></li>
             </ul>
+            {locked ? <p className="enpl-locked">مش النهاردة — الباك اند الأحد والأربع والجمعة بس. المهمة دي بتتفتح في أيامها، ومابتتحسبش النهاردة على الستريك ولا الغرامة.</p> : null}
         </div>
     </li>;
 }
@@ -205,12 +210,12 @@ export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 
         {backend ? <Group label="مسار منفصل عن الإنجليزي" heading="مهام الباك اند">
             <div className="enpl-track is-backend">
                 <span className="enpl-skill is-backend">باك اند</span>
-                <span className="enpl-track-meta">مهمة واحدة · مش من الـ١٥٠ دقيقة</span>
+                <span className="enpl-track-meta">{backend.locked ? 'مقفول النهاردة · مش من الـ١٥٠ دقيقة' : 'مهمة واحدة · مش من الـ١٥٠ دقيقة'}</span>
             </div>
             <ul className="enpl-tasks">
-                <BackendTaskRow dateIso={backend.dateIso} done={backend.done} onToggle={backend.onToggle} />
+                <BackendTaskRow dateIso={backend.dateIso} done={backend.done} onToggle={backend.onToggle} locked={backend.locked} />
             </ul>
-            <Caption>الباك اند ٣ أيام في الأسبوع (الأحد والأربع والجمعة) ووقته مش محسوب في الـ١٥٠ دقيقة. باقي الأيام مفيش مهام باك اند خالص.</Caption>
+            <Caption>الباك اند ٣ أيام في الأسبوع (الأحد والأربع والجمعة) ووقته مش محسوب في الـ١٥٠ دقيقة. القسم ظاهر كل يوم، بس مقفول في غير أيامه ومابيتحسبش.</Caption>
         </Group> : null}
 
         <Group label="أسبوعك" heading="أيام الأسبوع الحالي">
