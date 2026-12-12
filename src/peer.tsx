@@ -35,6 +35,13 @@ function dateRange(start: string, end: string): string[] {
     return out;
 }
 
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+function arDate(iso: string): string {
+    const [, m, d] = iso.split('-').map(Number);
+    return `${ar(d)} ${MONTHS[m - 1] || ''}`;
+}
+
 const ALL_DAYS = dateRange(START, END);
 const ENGLISH_DAYS = DAYS.map((d) => d.date);
 
@@ -106,7 +113,7 @@ function WeekTable({ rows, label, todayIso }: { rows: ProgressRow[]; label: stri
     return <div className="enpl-peer-week">
         <div className="enpl-peer-week-head">
             <span>{label}</span>
-            <span className="enpl-peer-week-range">{ar(target.start)} → {ar(target.end)}</span>
+            <span className="enpl-peer-week-range">{arDate(target.start)} — {arDate(target.end)}</span>
         </div>
         <table className="enpl-peer-table">
             <thead>
