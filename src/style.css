@@ -691,3 +691,118 @@ body.enpl-light .enpl-topbar { background: rgb(255 255 255 / 0.9); }
 @media (prefers-reduced-motion: reduce) {
     .enpl-topbar, .enpl-topbar * { animation: none !important; transition: none !important; }
 }
+
+/* ---------- experience: ambience overlay, panel, focus + comfort modes ---------- */
+.enpl-hidden-input { display: none; }
+.enpl-topbar { flex-wrap: wrap; }
+.enpl-topbar-extra { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--enpl-line); }
+.enpl-chip {
+    border: 1px solid var(--enpl-line); background: var(--enpl-glass-soft); color: var(--enpl-dim);
+    font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    min-height: 30px; transition: color 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+.enpl-chip:hover { color: var(--enpl-text); border-color: rgb(45 212 191 / 0.4); }
+.enpl-chip.is-on { color: var(--enpl-teal); border-color: rgb(45 212 191 / 0.45); background: rgb(45 212 191 / 0.12); }
+
+.enpl-exp {
+    position: fixed; inset-inline-end: 18px; top: 136px; z-index: 60; width: 288px;
+    padding: 14px 16px 16px; border-radius: 16px;
+    border: 1px solid var(--enpl-line);
+    background: rgb(15 23 42 / 0.94);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 26px 60px -30px rgb(0 0 0 / 0.9);
+    animation: enpl-rise 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+body.enpl-light .enpl-exp { background: rgb(255 255 255 / 0.96); }
+.enpl-exp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.enpl-exp-title { font-size: 12px; font-weight: 800; color: var(--enpl-text); }
+.enpl-exp-block { margin: 12px 0 0; display: flex; flex-direction: column; gap: 8px; }
+.enpl-exp-label {
+    font-family: "JetBrains Mono", ui-monospace, monospace !important;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--enpl-faint);
+}
+.enpl-exp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.enpl-exp-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.enpl-exp-wide { width: 100%; }
+.enpl-exp-wide, .enpl-exp-row .enpl-topbar-btn {
+    border: 1px solid var(--enpl-line); background: var(--enpl-glass-soft); color: var(--enpl-dim);
+    font-size: 11.5px; font-weight: 700; padding: 8px 12px; border-radius: 10px; cursor: pointer;
+}
+.enpl-exp-range { width: 100%; accent-color: #2dd4bf; }
+.enpl-exp-file { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--enpl-dim); }
+.enpl-exp-clear { border: 0; background: none; color: var(--enpl-faint); font-size: 11px; cursor: pointer; text-decoration: underline; }
+
+/* ambience overlay */
+.enpl-amb { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.enpl-amb-layer { position: absolute; inset: -20%; display: block; opacity: 0.3; }
+.enpl-amb.is-rain .a {
+    background-image: repeating-linear-gradient(105deg, rgb(186 230 253 / 0.28) 0 1px, transparent 1px 11px);
+    animation: enpl-rain 0.6s linear infinite;
+}
+.enpl-amb.is-rain .b {
+    background-image: repeating-linear-gradient(100deg, rgb(148 197 253 / 0.14) 0 1px, transparent 1px 19px);
+    animation: enpl-rain 0.9s linear infinite;
+}
+.enpl-amb.is-snow .a {
+    background-image: radial-gradient(rgb(255 255 255 / 0.85) 1.4px, transparent 1.6px);
+    background-size: 42px 42px;
+    animation: enpl-snow 9s linear infinite;
+}
+.enpl-amb.is-snow .b {
+    background-image: radial-gradient(rgb(255 255 255 / 0.55) 1px, transparent 1.2px);
+    background-size: 26px 26px;
+    animation: enpl-snow 14s linear infinite reverse;
+}
+.enpl-amb.is-fog .a {
+    background: radial-gradient(ellipse 60% 40% at 30% 40%, rgb(226 232 240 / 0.22), transparent 70%);
+    animation: enpl-fog 26s ease-in-out infinite alternate;
+}
+.enpl-amb.is-fog .b {
+    background: radial-gradient(ellipse 50% 35% at 70% 60%, rgb(203 213 225 / 0.18), transparent 70%);
+    animation: enpl-fog 34s ease-in-out infinite alternate-reverse;
+}
+.enpl-amb.is-wind .a {
+    background-image: repeating-linear-gradient(80deg, rgb(226 232 240 / 0.12) 0 1px, transparent 1px 26px);
+    animation: enpl-wind 3.4s linear infinite;
+}
+.enpl-amb.is-wind .b {
+    background-image: repeating-linear-gradient(95deg, rgb(226 232 240 / 0.08) 0 1px, transparent 1px 40px);
+    animation: enpl-wind 5.2s linear infinite reverse;
+}
+@keyframes enpl-rain { from { transform: translate3d(0, -8%, 0); } to { transform: translate3d(-3%, 8%, 0); } }
+@keyframes enpl-snow { from { transform: translate3d(0, -6%, 0); } to { transform: translate3d(2%, 6%, 0); } }
+@keyframes enpl-fog { from { transform: translate3d(-3%, 0, 0) scale(1); } to { transform: translate3d(3%, 1%, 0) scale(1.08); } }
+@keyframes enpl-wind { from { transform: translate3d(-6%, 0, 0); } to { transform: translate3d(6%, 0, 0); } }
+
+/* meditation mode: only the bar and today's tasks */
+body.enpl-focus .enpl-brand,
+body.enpl-focus .file-header,
+body.enpl-focus .enpl-controls,
+body.enpl-focus .enpl-quote,
+body.enpl-focus .enpl-heat,
+body.enpl-focus .enpl-backend,
+body.enpl-focus .enpl-foot,
+body.enpl-focus .file-closing,
+body.enpl-focus .enpl-strip,
+body.enpl-focus .enpl-tiles { display: none !important; }
+body.enpl-focus .file-card { padding-top: 12px; }
+body.enpl-focus .enpl-hero { opacity: 0.9; }
+
+/* comfort mode: calmer rhythm */
+body.enpl-comfort { --enpl-radius: 20px; }
+body.enpl-comfort .enpl-root p,
+body.enpl-comfort .enpl-root .enpl-detail,
+body.enpl-comfort .file-p { line-height: 2.15; letter-spacing: 0.005em; }
+body.enpl-comfort .enpl-task { padding: 18px 20px; }
+body.enpl-comfort .file-group { margin-top: 42px; }
+body.enpl-comfort .enpl-root { filter: saturate(0.92); }
+
+@media (max-width: 560px) {
+    .enpl-exp { inset-inline: 10px; width: auto; top: 120px; }
+    .enpl-topbar-extra { gap: 5px; }
+    .enpl-chip { font-size: 10px; padding: 5px 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .enpl-amb-layer { animation: none !important; }
+    .enpl-amb { opacity: 0.35; }
+}
