@@ -7,6 +7,7 @@ import {
 import { Ar } from './ui';
 import { QUOTES } from './quotes';
 import { Heatmap } from './heatmap';
+import { useCountUp, useFill } from './motion';
 
 type Props = {
     today: number;
@@ -112,6 +113,12 @@ export function TodayView({ today, done, saved, toggle, finishDay }: Props) {
 
     const quote = QUOTES[(day.n - 1) % QUOTES.length];
 
+    const shownOverall = useCountUp(overallPct);
+    const shownStreak = useCountUp(streak);
+    const shownHours = useCountUp(Math.round(hoursDone * 10) / 10);
+    const shownLeft = useCountUp(TOTAL - day.n);
+    const barWidth = useFill(dayPct);
+
     return <>
         <figure className="enpl-quote">
             <blockquote className="enpl-quote-text">{quote.text}</blockquote>
@@ -130,15 +137,15 @@ export function TodayView({ today, done, saved, toggle, finishDay }: Props) {
                     <span className="enpl-hero-date">{longDate(day)}</span>
                 </div>
             </div>
-            <div className="enpl-bar" aria-hidden="true"><div className="enpl-bar-fill" style={{ width: `${dayPct}%` }} /></div>
+            <div className="enpl-bar" aria-hidden="true"><div className="enpl-bar-fill" style={{ width: `${barWidth}%` }} /></div>
             <Caption>{finished
                 ? `خلصت مهام النهاردة كلها، ${ar(checked)} من ${ar(total)}.`
                 : `${ar(checked)} من ${ar(total)} مهمة النهاردة، وفاضل ${ar(minutesLeft)} دقيقة.`}</Caption>
             <div className="enpl-tiles">
-                <div className="enpl-tile"><span>التقدم الكلي</span><strong>{ar(overallPct)}%</strong></div>
-                <div className="enpl-tile"><span>الستريك</span><strong>{streak === 0 ? 'لسه مفيش' : `${ar(streak)} يوم`}</strong></div>
-                <div className="enpl-tile"><span>ساعات خلصتها</span><strong>{ar(hoursDone.toFixed(1))}</strong></div>
-                <div className="enpl-tile"><span>أيام باقية</span><strong>{ar(TOTAL - day.n)}</strong></div>
+                <div className="enpl-tile"><span>التقدم الكلي</span><strong>{ar(Math.round(shownOverall))}%</strong></div>
+                <div className="enpl-tile"><span>الستريك</span><strong>{Math.round(shownStreak) === 0 ? 'لسه مفيش' : `${ar(Math.round(shownStreak))} يوم`}</strong></div>
+                <div className="enpl-tile"><span>ساعات خلصتها</span><strong>{ar(shownHours.toFixed(1))}</strong></div>
+                <div className="enpl-tile"><span>أيام باقية</span><strong>{ar(Math.round(shownLeft))}</strong></div>
             </div>
         </div>
 
