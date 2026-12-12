@@ -184,11 +184,14 @@ export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 
         <Group label="هدف النهاردة" heading={day.theme}>
             <Paragraph><Ar text={`${day.goal}.`} /> ابدأ من فوق وانزل بالترتيب.</Paragraph>
             {cp ? <Callout title={`محطة: ${cp.title}`} tone="warning"><Ar text={cp.note} /></Callout> : null}
+            <div className="enpl-track">
+                <span className="enpl-skill">إنجليزي</span>
+                <span className="enpl-track-meta">{ar(total)} مهام · {ar(dayMinutes(day))} دقيقة</span>
+            </div>
             <ul className="enpl-tasks">
                 {day.tasks.map((task, i) => (
                     <TaskRow key={i} task={task} index={i} day={day} done={done} toggle={toggle} />
                 ))}
-                {backend ? <BackendTaskRow dateIso={backend.dateIso} done={backend.done} onToggle={backend.onToggle} /> : null}
             </ul>
             <div className="enpl-actions">
                 <FileButton variant="primary" disabled={finished} onClick={() => finishDay(day)}>
@@ -198,6 +201,17 @@ export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 
             </div>
             {finished ? <Callout title="بكرة" tone="note">الصفحة بتقلب لوحدها بعد نص الليل على يوم {ar(day.n + 1)}. مفيش حاجة تانية مطلوبة منك النهاردة.</Callout> : null}
         </Group>
+
+        {backend ? <Group label="مسار منفصل عن الإنجليزي" heading="مهام الباك اند">
+            <div className="enpl-track is-backend">
+                <span className="enpl-skill is-backend">باك اند</span>
+                <span className="enpl-track-meta">مهمة واحدة · مش من الـ١٥٠ دقيقة</span>
+            </div>
+            <ul className="enpl-tasks">
+                <BackendTaskRow dateIso={backend.dateIso} done={backend.done} onToggle={backend.onToggle} />
+            </ul>
+            <Caption>الباك اند ٣ أيام في الأسبوع (الأحد والأربع والجمعة) ووقته مش محسوب في الـ١٥٠ دقيقة. باقي الأيام مفيش مهام باك اند خالص.</Caption>
+        </Group> : null}
 
         <Group label="أسبوعك" heading="أيام الأسبوع الحالي">
             <WeekStrip today={today} done={done} />
