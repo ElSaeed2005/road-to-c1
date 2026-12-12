@@ -49,7 +49,7 @@ export function useProgressSync(rows: ProgressRow[], ready: boolean) {
     const [remote, setRemote] = useState<ProgressRow[]>([]);
     const pushed = useRef<Record<string, string>>({});
     const stamps = useRef<Record<string, number>>(readStamps());
-    const busy = useRef(false);
+    const [tick, setTick] = useState(0);
 
     const pull = useCallback(async () => {
         try {
@@ -76,10 +76,9 @@ export function useProgressSync(rows: ProgressRow[], ready: boolean) {
     }, [pull]);
 
     useEffect(() => {
-        if (!ready || busy.current) return;
+        if (!ready) return;
         const pending = rows.filter((r) => pushed.current[rowKey(r)] !== rowSig(r));
         if (!pending.length) return;
-        busy.current = true;
         setStatus('saving');
         const id = window.setTimeout(async () => {
             let ok = true;
@@ -98,13 +97,10 @@ export function useProgressSync(rows: ProgressRow[], ready: boolean) {
             setAt(clockAr());
             writeStamps(stamps.current);
             setQueued(readQueue().length);
-            busy.current = false;
+            setTick((t) => t + 1);
         }, 600);
-        return () => {
-            window.clearTimeout(id);
-            busy.current = false;
-        };
-    }, [rows, ready]);
+        return () => window.clearTimeout(id);
+    }, [rows, ready, tick]);
 
     return { status, at, queued, remote, stamps: stamps.current, refresh: pull };
 }
