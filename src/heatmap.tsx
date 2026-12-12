@@ -74,6 +74,7 @@ export function Heatmap({ today, done }: { today: number; done: Record<string, b
                                 return <span
                                     key={ri}
                                     className={`enpl-heat-cell ${cls}${isToday ? ' is-today' : ''}`}
+                                    style={{ animationDelay: `${Math.min(700, ci * 9 + ri * 2)}ms` }}
                                     title={label}
                                 />;
                             })}
