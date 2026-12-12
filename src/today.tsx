@@ -6,6 +6,7 @@ import {
 } from './lib';
 import { Ar } from './ui';
 import { QUOTES } from './quotes';
+import { Heatmap } from './heatmap';
 
 type Props = {
     today: number;
@@ -140,6 +141,8 @@ export function TodayView({ today, done, saved, toggle, finishDay }: Props) {
                 <div className="enpl-tile"><span>أيام باقية</span><strong>{ar(TOTAL - day.n)}</strong></div>
             </div>
         </div>
+
+        <Heatmap today={today} done={done} />
 
         <Group label="هدف النهاردة" heading={day.theme}>
             <Paragraph><Ar text={`${day.goal}.`} /> ابدأ من فوق وانزل بالترتيب.</Paragraph>
