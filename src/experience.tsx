@@ -150,6 +150,14 @@ export function ExperiencePanel({ state, onClose, onNatural }: {
     onNatural: () => void;
 }) {
     const fileRef = useRef<HTMLInputElement | null>(null);
+    useEffect(() => {
+        const el = document.querySelector('.enpl-topbar') as HTMLElement | null;
+        const set = () => { if (el) document.documentElement.style.setProperty('--enpl-bar-h', el.offsetHeight + 'px'); };
+        set();
+        const t = window.setTimeout(set, 400);
+        window.addEventListener('resize', set);
+        return () => { window.clearTimeout(t); window.removeEventListener('resize', set); };
+    }, []);
     return <aside className="enpl-exp">
         <div className="enpl-exp-head">
             <span className="enpl-exp-title">لوحة الجو</span>
