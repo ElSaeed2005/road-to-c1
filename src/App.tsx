@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Closing, FileCard, Header, Link, Route, Routes, TextLink, useLocalState } from '@instinct/files';
 import { DAYS, Day, TOTAL, ar, dayIndex, todayISO } from './lib';
-import { BACKEND_NOTION_URL, DRIVE_URL, YALLA_LABEL, YALLA_URL } from './config';
+import { BACKEND_NOTION_URL, DRIVE_URL, NOTION_URL, YALLA_LABEL, YALLA_URL } from './config';
 import { TodayView } from './today';
 import { PlanView } from './planview';
 import { SourcesView } from './sources';
@@ -320,6 +320,34 @@ export function App() {
                 fact={fact}
                 intro="ساعتين ونص في اليوم، ٢٣٢ يوم، لحد ٣١ يوليو ٢٠٢٧. كل المصادر فيها مجانية، مفيش حاجة لازم تدفع فيها."
             />
+            <section className="enpl-pinned" aria-label="لينكات مثبتة">
+                <div className="enpl-pinned-head">
+                    <span className="enpl-pinned-title">لينكات مثبتة</span>
+                    <span className="enpl-pinned-note">أهم ٤ حاجات بتفتحها كل يوم</span>
+                </div>
+                <div className="enpl-pinned-grid">
+                    {NOTION_URL ? <a className="enpl-pin is-plan" href={NOTION_URL} target="_blank" rel="noopener noreferrer">
+                        <span className="enpl-pin-kicker">نوشن</span>
+                        <span className="enpl-pin-label">خطة الإنجليزي كاملة</span>
+                        <span className="enpl-pin-sub">٢٣٢ يوم بالتفصيل</span>
+                    </a> : null}
+                    {BACKEND_NOTION_URL ? <a className="enpl-pin is-backend" href={BACKEND_NOTION_URL} target="_blank" rel="noopener noreferrer">
+                        <span className="enpl-pin-kicker">باك اند</span>
+                        <span className="enpl-pin-label">ملف الباك اند</span>
+                        <span className="enpl-pin-sub">.NET · الأحد والأربع والجمعة</span>
+                    </a> : null}
+                    {DRIVE_URL ? <a className="enpl-pin is-drive" href={DRIVE_URL} target="_blank" rel="noopener noreferrer">
+                        <span className="enpl-pin-kicker">درايف</span>
+                        <span className="enpl-pin-label">تسجيلاتي الشهرية</span>
+                        <span className="enpl-pin-sub">فولدر لكل شهر</span>
+                    </a> : null}
+                    <a className="enpl-pin is-yalla" href={YALLA_URL} target="_blank" rel="noopener noreferrer">
+                        <span className="enpl-pin-kicker">مجاني</span>
+                        <span className="enpl-pin-label">{YALLA_LABEL}</span>
+                        <span className="enpl-pin-sub">تسويق وAI</span>
+                    </a>
+                </div>
+            </section>
             <div className="enpl-controls">
                 <div className="enpl-seg" role="group" aria-label="البروفايل">
                     {PROFILES.map((p) => <button
