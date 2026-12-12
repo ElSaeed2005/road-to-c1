@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Closing, FileCard, Header, Link, Route, Routes, TextLink, useLocalState } from '@instinct/files';
 import { DAYS, Day, TOTAL, ar, dayIndex, todayISO } from './lib';
-import { BACKEND_NOTION_URL, DRIVE_URL } from './config';
+import { BACKEND_NOTION_URL, DRIVE_URL, YALLA_LABEL, YALLA_URL } from './config';
 import { TodayView } from './today';
 import { PlanView } from './planview';
 import { SourcesView } from './sources';
@@ -175,6 +175,7 @@ export function App() {
                 <Link to="/tools">الأدوات</Link>
                 <Link to="/notes">نوشن</Link>
                 <Link to="/backend">الباك اند</Link>
+                <TextLink href={YALLA_URL}>{YALLA_LABEL}</TextLink>
                 {BACKEND_NOTION_URL
                     ? <TextLink href={BACKEND_NOTION_URL}>ملف الباك اند</TextLink>
                     : <span className="enpl-foot-off">ملف الباك اند · خاص</span>}
