@@ -17,6 +17,25 @@ function rowKey(r: ProgressRow): string {
     return `${r.user_name}|${r.day}|${r.track}`;
 }
 
+const STAMP_KEY = 'enpl.sync.stamps.v1';
+
+function readStamps(): Record<string, number> {
+    try {
+        const raw = localStorage.getItem(STAMP_KEY);
+        return raw ? (JSON.parse(raw) as Record<string, number>) : {};
+    } catch (err) {
+        return {};
+    }
+}
+
+function writeStamps(map: Record<string, number>): void {
+    try {
+        localStorage.setItem(STAMP_KEY, JSON.stringify(map));
+    } catch (err) {
+        /* storage blocked */
+    }
+}
+
 function rowSig(r: ProgressRow): string {
     return JSON.stringify([[...(r.tasks_done || [])].sort(), r.tasks_total]);
 }
@@ -29,6 +48,7 @@ export function useProgressSync(rows: ProgressRow[], ready: boolean) {
     const [queued, setQueued] = useState(0);
     const [remote, setRemote] = useState<ProgressRow[]>([]);
     const pushed = useRef<Record<string, string>>({});
+    const stamps = useRef<Record<string, number>>(readStamps());
     const busy = useRef(false);
 
     const pull = useCallback(async () => {
@@ -72,9 +92,11 @@ export function useProgressSync(rows: ProgressRow[], ready: boolean) {
                     pushed.current[rowKey(r)] = rowSig(r);
                     ok = false;
                 }
+                stamps.current[rowKey(r)] = Date.now();
             }
             setStatus(ok ? 'synced' : 'offline');
             setAt(clockAr());
+            writeStamps(stamps.current);
             setQueued(readQueue().length);
             busy.current = false;
         }, 600);
@@ -84,5 +106,5 @@ export function useProgressSync(rows: ProgressRow[], ready: boolean) {
         };
     }, [rows, ready]);
 
-    return { status, at, queued, remote, refresh: pull };
+    return { status, at, queued, remote, stamps: stamps.current, refresh: pull };
 }
