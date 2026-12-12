@@ -67,6 +67,16 @@ function arabicDate(): string {
     return `${AR_DAYS[idx >= 0 ? idx : 0]} ${ar(day)} ${AR_MONTHS[month - 1]} ${ar(year)}`;
 }
 
+export function Logo() {
+    return <div className="enpl-logo">
+        <span className="enpl-logo-tile" aria-hidden="true">¢1</span>
+        <span className="enpl-logo-text">
+            <span className="enpl-logo-word">яσυтє тσ ¢1</span>
+            <span className="enpl-logo-sub">خطة الإنجليزي · ٢٣٢ يوم</span>
+        </span>
+    </div>;
+}
+
 export function TopBar({ onSessionMinutes, children }: { onSessionMinutes: (hours: number) => void; children?: React.ReactNode }) {
     const [session, setSession] = useState<Session>(readSession);
     const [tick, setTick] = useState(0);
@@ -132,8 +142,7 @@ export function TopBar({ onSessionMinutes, children }: { onSessionMinutes: (hour
             <span className="enpl-topbar-date">{arabicDate()}</span>
         </div>
         <div className="enpl-topbar-brand">
-            <span className="enpl-topbar-mark">A2 → C1</span>
-            <span className="enpl-topbar-name">خطة الإنجليزي</span>
+            <Logo />
         </div>
         <div className="enpl-topbar-actions">
             <button
