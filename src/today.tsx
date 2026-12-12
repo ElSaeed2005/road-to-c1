@@ -8,6 +8,8 @@ import { Ar } from './ui';
 import { QUOTES } from './quotes';
 import { Heatmap } from './heatmap';
 import { useCountUp, useFill } from './motion';
+import { BACKEND_NOTION_URL } from './config';
+import { backendSession } from './backend';
 
 type Props = {
     today: number;
@@ -16,6 +18,7 @@ type Props = {
     toggle: (key: string) => void;
     finishDay: (day: Day) => void;
     extraHours?: number;
+    backend?: { dateIso: string; done: boolean; onToggle: () => void } | null;
 };
 
 function TaskRow({ task, index, day, done, toggle }: {
@@ -54,6 +57,32 @@ function TaskRow({ task, index, day, done, toggle }: {
     </li>;
 }
 
+function BackendTaskRow({ dateIso, done, onToggle }: { dateIso: string; done: boolean; onToggle: () => void }) {
+    const { page, week } = backendSession(dateIso);
+    return <li className={`enpl-task enpl-task-backend${done ? ' is-done' : ''}`}>
+        <button
+            type="button"
+            className="enpl-check"
+            aria-pressed={done}
+            aria-label={done ? 'إلغاء مذاكرة الباك اند' : 'خلصت مذاكرة الباك اند'}
+            onClick={onToggle}
+        >
+            <span aria-hidden="true">✓</span>
+        </button>
+        <div className="enpl-taskbody">
+            <div className="enpl-taskhead">
+                <span className="enpl-skill is-backend">باك اند</span>
+                <span className="enpl-tasktitle">مذاكرة محاضرة الباك اند — <Ar text={page.name} /></span>
+                <span className="enpl-min">مسار منفصل</span>
+            </div>
+            <p className="enpl-detail"><Ar text={`${page.note}. المحاضرة دي مش من الـ١٥٠ دقيقة بتاعة الإنجليزي، ومابتتحسبش في مهام النهاردة. الأسبوع ${week} من الخطة.`} /></p>
+            <ul className="enpl-links enpl-files">
+                <li><TextLink href={BACKEND_NOTION_URL}>افتح ملف الباك اند على نوشن</TextLink></li>
+            </ul>
+        </div>
+    </li>;
+}
+
 function WeekStrip({ today, done }: { today: number; done: Record<string, boolean> }) {
     const day = DAYS[today - 1];
     const weekStart = today - (day.n - 1) % 7;
@@ -86,7 +115,7 @@ function doneMinutes(done: Record<string, boolean>): number {
     return total;
 }
 
-export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 0 }: Props) {
+export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 0, backend = null }: Props) {
     if (today < 1) {
         return <Group label="لسه" heading="الخطة بتبدأ ١٢ ديسمبر ٢٠٢٦">
             <Paragraph>ارجع تاني أول يوم في الخطة.</Paragraph>
@@ -159,6 +188,7 @@ export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 
                 {day.tasks.map((task, i) => (
                     <TaskRow key={i} task={task} index={i} day={day} done={done} toggle={toggle} />
                 ))}
+                {backend ? <BackendTaskRow dateIso={backend.dateIso} done={backend.done} onToggle={backend.onToggle} /> : null}
             </ul>
             <div className="enpl-actions">
                 <FileButton variant="primary" disabled={finished} onClick={() => finishDay(day)}>
