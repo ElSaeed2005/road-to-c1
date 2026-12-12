@@ -11,6 +11,7 @@ import { BackgroundPanel, backgroundUrl } from './backgrounds';
 import { BackendCard, BackendView, isBackendDay } from './backend';
 import { cairoWeekday, type ProgressRow } from './supabase';
 import { useProgressSync } from './sync';
+import { PeerSection } from './peer';
 import { TopBar } from './topbar';
 import { AmbienceOverlay, ExperiencePanel, useAmbience, type Ambience } from './experience';
 
@@ -19,7 +20,8 @@ const PROFILES = [
     { id: 'ayman', name: 'أيمن' },
 ];
 
-const PROFILE_NAME: Record<string, string> = { mohamed: 'محمد', ayman: 'أيمن' };
+/* user_name in Supabase is english: the table has a check constraint on these two values. */
+const PROFILE_NAME: Record<string, string> = { mohamed: 'mohamed', ayman: 'ayman' };
 
 export function App() {
     const [today, setToday] = useState<number>(() => dayIndex(todayISO()));
@@ -355,6 +357,7 @@ export function App() {
                 <Route path="/" element={<>
                     <TodayView today={today} done={done} saved={saved} toggle={toggle} finishDay={finishDay} />
                     {backendIsToday ? <BackendCard dateIso={backendToday} done={!!backendDone[backendToday]} onToggle={toggleBackend} /> : null}
+                    <PeerSection rows={sync.remote} profile={profile} />
                 </>} />
                 <Route path="/plan" element={<PlanView today={today} done={done} />} />
                 <Route path="/sources" element={<SourcesView />} />
