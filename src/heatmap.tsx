@@ -1,5 +1,5 @@
 import React from 'react';
-import { DAYS, Day, TOTAL, ar, tasksDoneFor } from './lib';
+import { DAYS, Day, END, START, TOTAL, ar, arIsoDate, tasksDoneFor } from './lib';
 
 const DOW = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 
@@ -47,7 +47,7 @@ export function Heatmap({ today, done }: { today: number; done: Record<string, b
     return <section className="enpl-heat" aria-label="خريطة النشاط">
         <div className="enpl-heat-head">
             <span className="enpl-heat-title">خريطة النشاط</span>
-            <span className="enpl-heat-meta">١٢ ديسمبر ٢٠٢٦ — ٣١ يوليو ٢٠٢٧</span>
+            <span className="enpl-heat-meta">{arIsoDate(START)} — {arIsoDate(END)}</span>
         </div>
         <div className="enpl-heat-scroll">
             <div className="enpl-heat-inner">
