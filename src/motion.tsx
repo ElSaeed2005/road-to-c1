@@ -16,7 +16,7 @@ export function useCountUp(target: number, duration = 850): number {
             setValue(target);
             return;
         }
-        const from = currentRef.current;
+        const from = Number.isFinite(currentRef.current) ? currentRef.current : target;
         if (Math.abs(from - target) < 0.001) {
             setValue(target);
             return;
@@ -26,7 +26,10 @@ export function useCountUp(target: number, duration = 850): number {
         const tick = (now: number) => {
             const t = Math.min(1, (now - start) / duration);
             const eased = 1 - Math.pow(1 - t, 3);
-            const next = from + (target - from) * eased;
+            const raw = from + (target - from) * eased;
+            const lo = Math.min(from, target);
+            const hi = Math.max(from, target);
+            const next = Math.min(hi, Math.max(lo, raw));
             currentRef.current = next;
             setValue(next);
             if (t < 1) raf = requestAnimationFrame(tick);
