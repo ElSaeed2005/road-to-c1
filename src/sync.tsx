@@ -19,7 +19,7 @@ function rowKey(r: ProgressRow): string {
 
 const STAMP_KEY = 'enpl.sync.stamps.v1';
 
-function readStamps(): Record<string, number> {
+export function readStamps(): Record<string, number> {
     try {
         const raw = localStorage.getItem(STAMP_KEY);
         return raw ? (JSON.parse(raw) as Record<string, number>) : {};
