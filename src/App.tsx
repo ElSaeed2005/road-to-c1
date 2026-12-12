@@ -117,7 +117,7 @@ export function App() {
     const backendToday = todayISO();
     const backendIsToday = isBackendDay(cairoWeekday());
     const toggleBackend = () => {
-        if (!backendSaved.ready) return;
+        if (!backendSaved.ready || !backendIsToday) return;
         const next = { ...backendDone };
         if (next[backendToday]) delete next[backendToday];
         else next[backendToday] = true;
@@ -408,7 +408,12 @@ export function App() {
                         saved={saved}
                         toggle={toggle}
                         finishDay={finishDay}
-                        backend={backendIsToday ? { dateIso: backendToday, done: !!backendDone[backendToday], onToggle: toggleBackend } : null}
+                        backend={{
+                            dateIso: backendToday,
+                            done: backendIsToday ? !!backendDone[backendToday] : false,
+                            onToggle: toggleBackend,
+                            locked: !backendIsToday,
+                        }}
                     />
                     <PeerSection rows={sync.remote} profile={profile} />
                 </>} />
