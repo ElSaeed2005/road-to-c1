@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Closing, FileCard, Header, Link, Route, Routes, TextLink, useLocalState } from '@instinct/files';
 import { DAYS, Day, TOTAL, ar, dayIndex, todayISO } from './lib';
 import { BACKEND_NOTION_URL, DRIVE_URL, YALLA_LABEL, YALLA_URL } from './config';
@@ -11,6 +11,7 @@ import { BackgroundPanel, backgroundUrl } from './backgrounds';
 import { BackendCard, BackendView, isBackendDay } from './backend';
 import { cairoWeekday } from './supabase';
 import { TopBar } from './topbar';
+import { AmbienceOverlay, ExperiencePanel, useAmbience, type Ambience } from './experience';
 
 const PROFILES = [
     { id: 'mohamed', name: 'محمد' },
@@ -36,6 +37,16 @@ export function App() {
     const background: string = bgBy[profile] || '';
     const [bgOpen, setBgOpen] = useState(false);
     const [sessionHours, setSessionHours] = useState(0);
+    const [expOpen, setExpOpen] = useState(false);
+    const customBgInput = useRef<HTMLInputElement | null>(null);
+    const customAudioInput = useRef<HTMLInputElement | null>(null);
+    const mode: string = (settings && settings.mode) || 'normal';
+    const ambience: Ambience = (settings && settings.ambience) || 'none';
+    const volume: number = typeof settings?.volume === 'number' ? settings.volume : 0.5;
+    const playing: boolean = !!(settings && settings.playing);
+    const customBg: string = (settings && settings.customBg) || '';
+    const customAudio: string = (settings && settings.customAudio) || '';
+    const customAudioName: string = (settings && settings.customAudioName) || '';
     const setProfile = (id: string) => setSettings({ ...settings, profile: id });
     const setTheme = (t: string) => setSettings({ ...settings, theme: t });
     const setBackground = (id: string) => setSettings({ ...settings, bgBy: { ...bgBy, [profile]: id } });
@@ -61,16 +72,32 @@ export function App() {
     useEffect(() => {
         const url = backgroundUrl(background);
         const root = document.body;
-        if (url) {
+        if (url && !customBg) {
             const img = new Image();
             img.src = url;
             root.style.setProperty('--enpl-bg', `url("${url}")`);
             root.classList.add('enpl-has-bg');
-        } else {
+        } else if (!customBg) {
             root.style.removeProperty('--enpl-bg');
             root.classList.remove('enpl-has-bg');
         }
-    }, [background]);
+    }, [background, customBg]);
+
+    useEffect(() => {
+        const b = document.body;
+        b.classList.toggle('enpl-focus', mode === 'meditation');
+        b.classList.toggle('enpl-comfort', mode === 'comfort');
+    }, [mode]);
+
+    useEffect(() => {
+        const root = document.body;
+        if (customBg) {
+            root.style.setProperty('--enpl-bg', `url("${customBg}")`);
+            root.classList.add('enpl-has-bg');
+        }
+    }, [customBg]);
+
+    useAmbience(ambience, playing, volume, customAudio);
 
     useEffect(() => {
         const light = theme === 'light';
@@ -116,9 +143,68 @@ export function App() {
         ? `يوم ${today} من ${TOTAL} · ${DAYS[today - 1].dayNum} ${DAYS[today - 1].mon}`
         : today > TOTAL ? 'الخطة خلصت' : 'الخطة لسه بادئة';
 
+    const readAsDataUrl = (file: File, limitMb: number, done: (url: string) => void) => {
+        if (file.size > limitMb * 1024 * 1024) {
+            window.alert(`الملف كبير. أقصى حجم ${limitMb} ميجا.`);
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => done(String(reader.result || ''));
+        reader.readAsDataURL(file);
+    };
+
+    const extraControls = <>
+        <button
+            type="button"
+            className={`enpl-chip${mode === 'meditation' ? ' is-on' : ''}`}
+            aria-pressed={mode === 'meditation'}
+            onClick={() => setSettings({ ...settings, mode: mode === 'meditation' ? 'normal' : 'meditation' })}
+        >وضع التأمل</button>
+        <button
+            type="button"
+            className={`enpl-chip${mode === 'comfort' ? ' is-on' : ''}`}
+            aria-pressed={mode === 'comfort'}
+            onClick={() => setSettings({ ...settings, mode: mode === 'comfort' ? 'normal' : 'comfort' })}
+        >وضع الرفاهية</button>
+        <button type="button" className="enpl-chip" onClick={() => setBgOpen((v) => !v)}>خلفية طبيعية</button>
+        <button type="button" className="enpl-chip" onClick={() => customBgInput.current && customBgInput.current.click()}>
+            {customBg ? 'تغيير الخلفية الخاصة' : 'خلفية خاصة'}
+        </button>
+        <button type="button" className="enpl-chip" onClick={() => customAudioInput.current && customAudioInput.current.click()}>رفع صوت خاص</button>
+        <button
+            type="button"
+            className={`enpl-chip${expOpen ? ' is-on' : ''}`}
+            aria-expanded={expOpen}
+            onClick={() => setExpOpen((v) => !v)}
+        >لوحة الجو</button>
+        <input
+            ref={customBgInput}
+            type="file"
+            accept="image/*"
+            className="enpl-hidden-input"
+            onChange={(e) => {
+                const f = e.target.files && e.target.files[0];
+                if (f) readAsDataUrl(f, 3, (url) => setSettings({ ...settings, customBg: url }));
+                e.target.value = '';
+            }}
+        />
+        <input
+            ref={customAudioInput}
+            type="file"
+            accept="audio/*"
+            className="enpl-hidden-input"
+            onChange={(e) => {
+                const f = e.target.files && e.target.files[0];
+                if (f) readAsDataUrl(f, 4, (url) => setSettings({ ...settings, customAudio: url, customAudioName: f.name, playing: true }));
+                e.target.value = '';
+            }}
+        />
+    </>;
+
     return <FileCard lang="ar" dir="rtl">
+        <AmbienceOverlay ambience={ambience} />
         <div className="enpl-root">
-            <TopBar onSessionMinutes={setSessionHours} />
+            <TopBar onSessionMinutes={setSessionHours}>{extraControls}</TopBar>
             <div className="enpl-brand">
                 <span className="enpl-brand-mark">A2 → C1</span>
                 <span className="enpl-brand-meta">٢٣٢ يوم · ساعتين ونص كل يوم</span>
@@ -153,6 +239,21 @@ export function App() {
                     >{theme === 'light' ? 'وضع دارك' : 'وضع فاتح'}</button>
                 </div>
             </div>
+            {expOpen ? <ExperiencePanel
+                state={{
+                    ambience,
+                    volume,
+                    playing,
+                    customAudioName,
+                    onAmbience: (a) => setSettings({ ...settings, ambience: a, playing: a !== 'none' }),
+                    onVolume: (v) => setSettings({ ...settings, volume: v }),
+                    onPlaying: (v) => setSettings({ ...settings, playing: v }),
+                    onCustomAudio: (f) => readAsDataUrl(f, 4, (url) => setSettings({ ...settings, customAudio: url, customAudioName: f.name, playing: true })),
+                    onClearAudio: () => setSettings({ ...settings, customAudio: '', customAudioName: '', playing: false }),
+                }}
+                onClose={() => setExpOpen(false)}
+                onNatural={() => { setExpOpen(false); setBgOpen(true); }}
+            /> : null}
             {bgOpen ? <BackgroundPanel
                 value={background}
                 onPick={(id) => { if (savedSettings.ready) setBackground(id); }}
