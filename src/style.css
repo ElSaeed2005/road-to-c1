@@ -947,3 +947,34 @@ body.enpl-light .enpl-skill.is-backend { color: #6d28d9; background: rgb(139 92 
     margin: 8px 0 0; font-size: 11px; font-weight: 700; line-height: 1.7; color: #fbbf24;
     border-inline-start: 2px solid rgb(251 191 36 / 0.6); padding-inline-start: 9px;
 }
+
+/* ---- site logo, same language as shadowspace: gradient tile + mono wordmark ---- */
+.enpl-logo { display: flex; align-items: center; gap: 10px; }
+.enpl-logo-tile {
+    width: 38px; height: 38px; border-radius: 12px; flex: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; line-height: 1; font-weight: 900; letter-spacing: 0.02em;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    color: #0b1220;
+    background: linear-gradient(to top right, #14b8a6, #6366f1);
+    box-shadow: 0 0 20px rgb(20 184 166 / 0.35);
+    transition: transform 0.25s ease;
+}
+.enpl-logo:hover .enpl-logo-tile { transform: scale(1.06); }
+.enpl-logo-text { display: flex; flex-direction: column; gap: 1px; }
+.enpl-logo-word {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    font-size: 19px; font-weight: 900; letter-spacing: 0.14em; line-height: 1.1;
+    background: linear-gradient(to left, #5eead4, #22d3ee, #818cf8);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    filter: drop-shadow(0 0 15px rgb(34 211 238 / 0.25));
+    white-space: nowrap;
+}
+.enpl-logo-sub { font-size: 9.5px; font-weight: 700; color: #94a3b8; letter-spacing: 0.02em; }
+body.enpl-light .enpl-logo-sub { color: #475569; }
+@media (max-width: 720px) {
+    .enpl-logo-tile { width: 32px; height: 32px; border-radius: 10px; font-size: 12.5px; }
+    .enpl-logo-word { font-size: 15px; letter-spacing: 0.1em; }
+    .enpl-logo-sub { display: none; }
+}
