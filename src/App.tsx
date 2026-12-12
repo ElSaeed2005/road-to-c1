@@ -173,6 +173,10 @@ export function App() {
         const ba: Record<string, boolean> = { ...backendAyman };
         let mChanged = false, aChanged = false, bmChanged = false, baChanged = false;
         sync.remote.forEach((r) => {
+            /* a row we just wrote ourselves must not be merged back over a local change */
+            const stamp = sync.stamps[`${r.user_name}|${r.day}|${r.track}`];
+            const remoteAt = r.updated_at ? Date.parse(r.updated_at) : 0;
+            if (stamp && remoteAt && remoteAt <= stamp) return;
             const mineM = r.user_name === PROFILE_NAME.mohamed;
             const mineA = r.user_name === PROFILE_NAME.ayman;
             if (!mineM && !mineA) return;
