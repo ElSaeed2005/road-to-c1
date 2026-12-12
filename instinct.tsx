@@ -3,12 +3,10 @@ import React, { createContext, useContext, useEffect, useState } from 'react';
 /* Standalone replacement for the hosted-File component layer.
    Same component names and props the plan source already uses. */
 
-const PUBLIC = typeof window !== 'undefined' && (window as any).__ENPL_PUBLIC__ === true;
-const PRIVATE_HREF = [/notion\./i, /drive\.google\.com/i];
-
+/* 12 Dec 2026: the owner wants the Notion page and the Drive folders live in this
+   public copy too, so hrefs are no longer filtered. Only a missing href is refused. */
 function isPrivate(href?: string): boolean {
-    if (!href) return true;
-    return PUBLIC && PRIVATE_HREF.some((re) => re.test(href));
+    return !href;
 }
 
 /* ---------------- router (hash based, works on GitHub Pages) ---------------- */
