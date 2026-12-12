@@ -8,7 +8,7 @@ import { SourcesView } from './sources';
 import { NotesView } from './notes';
 import { AppsView } from './apps';
 import { BackgroundPanel, backgroundUrl } from './backgrounds';
-import { BackendCard, BackendView, isBackendDay } from './backend';
+import { BackendView, isBackendDay } from './backend';
 import { cairoWeekday, type ProgressRow } from './supabase';
 import { readStamps, useProgressSync } from './sync';
 import { PeerSection } from './peer';
@@ -374,8 +374,14 @@ export function App() {
             /> : null}
             <Routes>
                 <Route path="/" element={<>
-                    <TodayView today={today} done={done} saved={saved} toggle={toggle} finishDay={finishDay} />
-                    {backendIsToday ? <BackendCard dateIso={backendToday} done={!!backendDone[backendToday]} onToggle={toggleBackend} /> : null}
+                    <TodayView
+                        today={today}
+                        done={done}
+                        saved={saved}
+                        toggle={toggle}
+                        finishDay={finishDay}
+                        backend={backendIsToday ? { dateIso: backendToday, done: !!backendDone[backendToday], onToggle: toggleBackend } : null}
+                    />
                     <PeerSection rows={sync.remote} profile={profile} />
                 </>} />
                 <Route path="/plan" element={<PlanView today={today} done={done} />} />
