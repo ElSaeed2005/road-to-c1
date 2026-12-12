@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Closing, FileCard, Header, Link, Route, Routes, TextLink, useLocalState } from '@instinct/files';
-import { DAYS, Day, TOTAL, ar, dayIndex, todayISO } from './lib';
+import { DAYS, Day, END, TOTAL, ar, arIsoDate, dayIndex, todayISO } from './lib';
 import { BACKEND_NOTION_URL, DRIVE_URL, NOTION_URL, YALLA_LABEL, YALLA_URL } from './config';
 import { TodayView } from './today';
 import { PlanView } from './planview';
@@ -319,7 +319,7 @@ export function App() {
             <Header
                 title="خطة الإنجليزي: من A2 لـ C1"
                 fact={fact}
-                intro="ساعتين ونص في اليوم، ٢٣٢ يوم، لحد ٣١ يوليو ٢٠٢٧. كل المصادر فيها مجانية، مفيش حاجة لازم تدفع فيها."
+                intro={`ساعتين ونص في اليوم، ${ar(TOTAL)} يوم، لحد ${arIsoDate(END)}. كل المصادر فيها مجانية، مفيش حاجة لازم تدفع فيها.`}
             />
             <section className="enpl-pinned" aria-label="لينكات مثبتة">
                 <div className="enpl-pinned-head">
