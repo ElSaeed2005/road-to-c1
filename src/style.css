@@ -806,3 +806,24 @@ body.enpl-comfort .enpl-root { filter: saturate(0.92); }
     .enpl-amb-layer { animation: none !important; }
     .enpl-amb { opacity: 0.35; }
 }
+
+/* ---- shared progress sync status ---- */
+.enpl-sync {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin: 10px 0 0; font-size: 11px; font-weight: 700; color: var(--enpl-faint);
+}
+.enpl-sync-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--enpl-faint); flex: none;
+}
+.enpl-sync.is-synced .enpl-sync-dot { background: #34d399; box-shadow: 0 0 0 3px rgb(52 211 153 / 0.16); }
+.enpl-sync.is-synced .enpl-sync-text { color: #34d399; }
+.enpl-sync.is-saving .enpl-sync-dot { background: #fbbf24; animation: enpl-pulse 1s ease-in-out infinite; }
+.enpl-sync.is-saving .enpl-sync-text { color: #fbbf24; }
+.enpl-sync.is-offline .enpl-sync-dot { background: #f87171; }
+.enpl-sync.is-offline .enpl-sync-text { color: #f87171; }
+.enpl-sync.is-loading .enpl-sync-dot { animation: enpl-pulse 1.2s ease-in-out infinite; }
+.enpl-sync-retry {
+    border: 1px solid var(--enpl-line); background: var(--enpl-glass-soft); color: var(--enpl-dim);
+    font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 8px; cursor: pointer;
+}
+@keyframes enpl-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
