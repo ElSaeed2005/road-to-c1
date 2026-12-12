@@ -903,3 +903,35 @@ body.enpl-light .enpl-skill.is-backend { color: #6d28d9; background: rgb(139 92 
 }
 .enpl-track.is-backend { border-bottom-color: rgb(139 92 246 / 0.4); }
 .enpl-track-meta { font-size: 10.5px; font-weight: 700; color: var(--enpl-faint); }
+
+/* ---- pinned links, first screen ---- */
+.enpl-pinned { margin: 18px 0 6px; }
+.enpl-pinned-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.enpl-pinned-title {
+    font-family: "JetBrains Mono", ui-monospace, monospace !important;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--enpl-faint);
+}
+.enpl-pinned-note { font-size: 11px; color: var(--enpl-faint); }
+.enpl-pinned-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.enpl-pin {
+    display: flex; flex-direction: column; gap: 3px; text-decoration: none;
+    padding: 14px 15px 13px; border-radius: 14px;
+    border: 1px solid var(--enpl-line); background: var(--enpl-glass);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.enpl-pin:hover, .enpl-pin:focus-visible {
+    transform: translateY(-2px); border-color: rgb(45 212 191 / 0.55);
+    box-shadow: 0 16px 34px -22px rgb(45 212 191 / 0.7);
+}
+.enpl-pin-kicker {
+    font-family: "JetBrains Mono", ui-monospace, monospace !important;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #2dd4bf;
+}
+.enpl-pin.is-backend .enpl-pin-kicker { color: #c4b5fd; }
+.enpl-pin.is-drive .enpl-pin-kicker { color: #fbbf24; }
+.enpl-pin.is-yalla .enpl-pin-kicker { color: #34d399; }
+.enpl-pin-label { font-size: 14px; font-weight: 900; color: var(--enpl-text); line-height: 1.35; }
+.enpl-pin-sub { font-size: 10.5px; color: var(--enpl-faint); }
+@media (max-width: 860px) { .enpl-pinned-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 460px) { .enpl-pinned-grid { grid-template-columns: 1fr; } .enpl-pin-label { font-size: 13px; } }
