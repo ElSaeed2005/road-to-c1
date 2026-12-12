@@ -50,7 +50,55 @@ html, body {
 body {
     -webkit-font-smoothing: antialiased;
     background-attachment: fixed;
+    isolation: isolate;
 }
+body.enpl-has-bg::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(180deg, rgb(2 6 23 / 0.9) 0%, rgb(2 6 23 / 0.62) 32%, rgb(2 6 23 / 0.72) 68%, rgb(2 6 23 / 0.88) 100%), var(--enpl-bg);
+    background-size: cover, cover;
+    background-position: center, center;
+    filter: blur(2.5px) saturate(1.05);
+    transform: scale(1.04);
+    transition: opacity 400ms ease;
+}
+body.enpl-has-bg.enpl-light::after {
+    background-image: linear-gradient(180deg, rgb(248 250 252 / 0.965) 0%, rgb(248 250 252 / 0.9) 30%, rgb(241 245 249 / 0.93) 70%, rgb(248 250 252 / 0.97) 100%), var(--enpl-bg);
+}
+body.enpl-has-bg::before { opacity: 0.6; }
+body.enpl-has-bg.enpl-light {
+    --enpl-glass: rgb(255 255 255 / 0.97);
+    --enpl-glass-soft: rgb(255 255 255 / 0.97);
+    --enpl-line: rgb(15 23 42 / 0.13);
+}
+body.enpl-has-bg.enpl-light .enpl-root {
+    --enpl-glass: rgb(255 255 255 / 0.97);
+    --enpl-glass-soft: rgb(255 255 255 / 0.97);
+    --enpl-line: rgb(15 23 42 / 0.13);
+}
+body.enpl-has-bg.enpl-light .enpl-task,
+body.enpl-has-bg.enpl-light .enpl-tile,
+body.enpl-has-bg.enpl-light .enpl-quote,
+body.enpl-has-bg.enpl-light .enpl-hero,
+body.enpl-has-bg.enpl-light .enpl-heat,
+body.enpl-has-bg.enpl-light .enpl-pill,
+body.enpl-has-bg.enpl-light .enpl-stat,
+body.enpl-has-bg.enpl-light .enpl-src,
+body.enpl-has-bg.enpl-light .enpl-app,
+body.enpl-has-bg.enpl-light .enpl-cp,
+body.enpl-has-bg.enpl-light .enpl-bgpanel,
+body.enpl-has-bg.enpl-light .enpl-seg,
+body.enpl-has-bg.enpl-light .enpl-theme { background: rgb(255 255 255 / 0.96) !important; }
+body.enpl-has-bg.enpl-light .enpl-task.is-done { background: rgb(236 253 245 / 0.97) !important; }
+body.enpl-has-bg .file-title,
+body.enpl-has-bg .file-heading,
+body.enpl-has-bg .enpl-brand-meta { text-shadow: 0 2px 20px rgb(2 6 23 / 0.5); }
+body.enpl-has-bg.enpl-light .file-title,
+body.enpl-has-bg.enpl-light .file-heading,
+body.enpl-has-bg.enpl-light .enpl-brand-meta { text-shadow: 0 1px 16px rgb(255 255 255 / 0.85); }
+
 body::before {
     content: "";
     position: fixed;
@@ -121,6 +169,47 @@ html.enpl-light, body.enpl-light {
 .file-nav { display: flex; flex-wrap: wrap; gap: 20px; border-bottom: 1px solid var(--enpl-line); }
 .file-nav a { padding: 10px 0; color: var(--enpl-dim); text-decoration: none; }
 .file-nav a[aria-current="page"] { color: var(--enpl-text); box-shadow: inset 0 -1px 0 var(--enpl-text); }
+
+/* background picker */
+.enpl-controls-end { display: inline-flex; align-items: center; gap: 8px; }
+.enpl-theme.is-open { color: var(--enpl-teal); border-color: rgb(45 212 191 / 0.45); }
+.enpl-bgpanel {
+    margin: -8px 0 18px;
+    padding: 14px 16px 16px;
+    max-width: 660px;
+    background: var(--enpl-glass);
+    border: 1px solid var(--enpl-line);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.8);
+}
+.enpl-bgpanel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.enpl-bgpanel-title {
+    font-family: "JetBrains Mono", ui-monospace, monospace !important;
+    font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--enpl-faint);
+}
+.enpl-bgpanel-close {
+    border: 0; background: transparent; color: var(--enpl-dim);
+    font-size: 20px; line-height: 1; cursor: pointer; padding: 0 4px; border-radius: 8px;
+}
+.enpl-bgpanel-close:hover { color: var(--enpl-text); }
+.enpl-bggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); gap: 9px; }
+.enpl-bgopt {
+    position: relative; padding: 0; border: 1px solid var(--enpl-line); border-radius: 11px;
+    overflow: hidden; background: var(--enpl-glass-soft); cursor: pointer;
+    aspect-ratio: 3 / 2; display: block; transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.enpl-bgopt:hover { transform: translateY(-1px); border-color: rgb(45 212 191 / 0.45); }
+.enpl-bgopt img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.92; }
+.enpl-bgopt > span {
+    position: absolute; inset-inline: 0; bottom: 0; padding: 5px 7px;
+    font-size: 9.5px; font-weight: 700; color: #f1f5f9; text-align: start;
+    background: linear-gradient(transparent, rgb(2 6 23 / 0.88));
+    font-family: "Cairo", "Segoe UI", Tahoma, sans-serif !important;
+}
+.enpl-bgopt.is-on { border-color: var(--enpl-teal); box-shadow: 0 0 0 1px var(--enpl-teal), 0 0 18px -6px rgb(45 212 191 / 0.7); }
+.enpl-bgopt.is-none { display: grid; place-items: center; background: repeating-linear-gradient(45deg, rgb(148 163 184 / 0.06) 0 6px, transparent 6px 12px); }
+.enpl-bgopt.is-none > span { position: static; background: none; color: var(--enpl-dim); text-align: center; }
 
 /* brand row */
 .enpl-brand { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; flex-wrap: wrap; }
