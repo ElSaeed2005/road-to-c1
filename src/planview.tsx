@@ -34,7 +34,7 @@ function DayRow({ day, today, done, showTheme }: {
             <ul className="enpl-daytasks">
                 {day.tasks.map((t, i) => (
                     <li key={i}>
-                        <span className="enpl-skill">{SKILL_AR[t.skill] || t.skill}</span>
+                        <span className="enpl-skill" data-skill={t.skill}>{SKILL_AR[t.skill] || t.skill}</span>
                         <span className="enpl-daytasktitle"><Ar text={t.title} /></span>
                         <span className="enpl-daytasklinks">
                             {t.links.map((id) => {

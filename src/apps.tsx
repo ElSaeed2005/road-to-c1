@@ -28,7 +28,7 @@ function AppCard({ app }: { app: any }) {
     return <div className="enpl-app">
         <div className="enpl-app-head">
             <span className="enpl-app-name">{app.name}</span>
-            <span className="enpl-skill">{SKILL_AR[app.skill] || app.skill}</span>
+            <span className="enpl-skill" data-skill={app.skill}>{SKILL_AR[app.skill] || app.skill}</span>
         </div>
         <p className="enpl-app-when"><span className="enpl-app-lab">امتى:</span> <Ar text={app.when} /></p>
         <p className="enpl-app-note"><Ar text={app.note} /></p>

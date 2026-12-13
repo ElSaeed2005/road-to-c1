@@ -37,9 +37,9 @@ export function App() {
         };
     }, []);
 
-    const [settings, setSettings, savedSettings] = useLocalState<any>('enpl.settings.v2', { profile: 'mohamed', theme: 'dark' });
+    const [settings, setSettings, savedSettings] = useLocalState<any>('enpl.settings.v2', { profile: 'mohamed', theme: 'light' });
     const profile: string = (settings && settings.profile) || 'mohamed';
-    const theme: string = (settings && settings.theme) || 'dark';
+    const theme: string = (settings && settings.theme) || 'light';
     const bgBy: Record<string, string> = (settings && settings.bgBy) || {};
     const background: string = bgBy[profile] || '';
     const [bgOpen, setBgOpen] = useState(false);
@@ -66,11 +66,11 @@ export function App() {
         if (document.getElementById('enpl-favicon')) return;
         const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">'
             + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-            + '<stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#6366f1"/>'
+            + '<stop offset="0" stop-color="#22c55e"/><stop offset="1" stop-color="#12924f"/>'
             + '</linearGradient></defs>'
             + '<rect width="64" height="64" rx="16" fill="url(#g)"/>'
             + '<text x="32" y="43" font-family="ui-monospace,Menlo,monospace" font-size="26" font-weight="900"'
-            + ' fill="#0b1220" text-anchor="middle">\u00a21</text></svg>';
+            + ' fill="#ffffff" text-anchor="middle">\u00a21</text></svg>';
         const link = document.createElement('link');
         link.id = 'enpl-favicon';
         link.rel = 'icon';
@@ -88,7 +88,7 @@ export function App() {
         const link = document.createElement('link');
         link.id = 'enpl-fonts';
         link.rel = 'stylesheet';
-        link.href = 'https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap';
+        link.href = 'https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap';
         document.head.appendChild(pre);
         document.head.appendChild(link);
     }, []);

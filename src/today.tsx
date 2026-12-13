@@ -27,7 +27,7 @@ function TaskRow({ task, index, day, done, toggle }: {
 }) {
     const key = `${day.n}:${index}`;
     const checked = !!done[key];
-    return <li className={`enpl-task${checked ? ' is-done' : ''}`}>
+    return <li className={`enpl-task${checked ? ' is-done' : ''}`} data-skill={task.skill}>
         <button
             type="button"
             className="enpl-check"
@@ -39,7 +39,7 @@ function TaskRow({ task, index, day, done, toggle }: {
         </button>
         <div className="enpl-taskbody">
             <div className="enpl-taskhead">
-                <span className="enpl-skill">{SKILL_AR[task.skill] || task.skill}</span>
+                <span className="enpl-skill" data-skill={task.skill}>{SKILL_AR[task.skill] || task.skill}</span>
                 <span className="enpl-tasktitle"><Ar text={task.title} /></span>
                 <span className="enpl-min">{ar(task.min)} د</span>
             </div>
