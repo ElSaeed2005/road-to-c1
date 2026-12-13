@@ -9,7 +9,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" />
-    <script>window.__ENPL_PUBLIC__ = true;</script>
+    <script>window.__ENPL_PUBLIC__ = true; window.__ENPL_BUILD__ = "BrHvk5Za";</script>
+    <script>
+      /* A phone can keep an old build for a while after a deploy. Compare this page's
+         build id with version.json (never cached) and reload once if they differ. */
+      (function () {
+        var mine = window.__ENPL_BUILD__;
+        if (!mine || mine.indexOf("BrHvk5Za") === 0) return;
+        var busy = false;
+        function check() {
+          if (busy) return;
+          busy = true;
+          try {
+            fetch("./version.json?t=" + Date.now(), { cache: "no-store" })
+              .then(function (r) { return r.ok ? r.json() : null; })
+              .then(function (d) { busy = false; if (d && d.v && d.v !== mine) location.reload(); })
+              .catch(function () { busy = false; });
+          } catch (e) { busy = false; }
+        }
+        check();
+        /* a tab left open for hours would otherwise never see a new build */
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+        setInterval(check, 600000);
+      })();
+    </script>
     <script type="module" crossorigin src="./assets/index-BrHvk5Za.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-fNT_Aimd.css">
   </head>
