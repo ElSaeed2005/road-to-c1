@@ -3,6 +3,7 @@ import { Callout, Caption, Group, Paragraph, TextLink } from '@instinct/files';
 import { BACKEND_NOTION_URL } from './config';
 import { START, ar } from './lib';
 import { BACKEND_WEEKDAYS } from './fines';
+import { BackToday } from './ui';
 
 export const BACKEND_DAYS = [
     { id: 'd1', name: 'اليوم الأول', note: 'أساسيات .NET وC# والبيئة' },
@@ -55,6 +56,7 @@ export function BackendCard({ dateIso, done, onToggle }: { dateIso: string; done
 export function BackendView({ doneDays }: { doneDays: Record<string, boolean> }) {
     const finished = BACKEND_DAYS.filter((d) => doneDays[d.id]).length;
     return <>
+        <BackToday />
         <Group label="باك اند" heading="مسار الباك اند (.NET)">
             <Paragraph>تراك منفصل عن الإنجليزي: ٣ أيام في الأسبوع، الأحد والأربع والجمعة. باقي الأيام مفيش مهام باك اند خالص، عشان تفضل مركز على الإنجليزي.</Paragraph>
             <Callout title="الملف الأصلي" tone="note">

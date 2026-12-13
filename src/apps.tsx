@@ -1,7 +1,7 @@
 import React from 'react';
 import { Callout, Caption, Group, Paragraph, TextLink } from '@instinct/files';
 import { APPS, SKILL_AR } from './lib';
-import { Ar } from './ui';
+import { Ar, BackToday } from './ui';
 
 const GROUPS: { label: string; heading: string; note: string; ids: string[] }[] = [
     {
@@ -41,6 +41,7 @@ function AppCard({ app }: { app: any }) {
 
 export function AppsView() {
     return <>
+        <BackToday />
         <Group label="أدوات" heading="أدوات حديثة بتخدم كل مهارة">
             <Paragraph>مش كل أداة بتعمل نفس الحاجة. تحت كل أداة مكتوب امتى تستخدمها وأنهي مهارة بتخدمها، عشان متروحش تجرب ١٠ تطبيقات ومتخلصش حاجة.</Paragraph>
             <Callout title="مفيش حاجة بفلوس" tone="note">كل أداة هنا ليها نسخة مجانية كفاية. تحت كل أداة مكتوب المجاني فيها إيه والمدفوع إيه، ومش محتاج تدفع في أي حاجة عشان تمشي على الخطة.</Callout>

@@ -978,3 +978,14 @@ body.enpl-light .enpl-logo-sub { color: #475569; }
     .enpl-logo-word { font-size: 15px; letter-spacing: 0.1em; }
     .enpl-logo-sub { display: none; }
 }
+
+/* back-to-today, on every sub-page */
+.enpl-back { display: flex; justify-content: flex-end; margin: 0 0 14px; }
+.enpl-back-btn {
+    display: inline-block; font-size: 12px; font-weight: 700; text-decoration: none;
+    color: var(--enpl-teal); background: rgb(45 212 191 / 0.1);
+    border: 1px solid rgb(45 212 191 / 0.35); border-radius: 999px; padding: 8px 16px;
+    min-height: 34px; transition: background 160ms ease, border-color 160ms ease;
+}
+.enpl-back-btn:hover { background: rgb(45 212 191 / 0.18); border-color: rgb(45 212 191 / 0.55); }
+.enpl-light .enpl-back-btn { color: #0f766e; background: rgb(13 148 136 / 0.1); border-color: rgb(13 148 136 / 0.3); }

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Callout, Caption, Group, NumberedList, Paragraph, TextLink } from '@instinct/files';
 import { SKILL_AR, SKILL_ORDER, SOURCES, Source, ar } from './lib';
-import { Ar } from './ui';
+import { Ar, BackToday } from './ui';
 
 function SourceRow({ source }: { source: Source }) {
     return <li className="enpl-src">
@@ -16,6 +16,7 @@ function SourceRow({ source }: { source: Source }) {
 
 export function SourcesView() {
     return <>
+        <BackToday />
         <Group label="المصادر" heading={`${ar(SOURCES.length)} مصدر مجاني، مرتبين على المهارة`}>
             <Paragraph>كل مصدر هنا مجاني، ومفيش ولا واحد فيهم محتاج اشتراك. المهارة اللي جنب كل مصدر هي اللي بتذاكرها منه، والمستوى بيقولك تبدأ من فين. كل يوم في الخطة مكتوب تحته اللينكات اللي هتفتحها بالظبط، فمش محتاج تختار بنفسك.</Paragraph>
             <Callout title="مفيش حاجة بفلوس" tone="note">شلت كل حاجة مدفوعة أو بتطلب اشتراك. البدائل المجانية بنفس الوظيفة: BBC Learning English وELLLO وVOA للاستماع، News in Levels وBreaking News English وReadTheory للقراءة، Perfect English Grammar وEnglishPage للقواعد، Free4Talk وSpeechling للكلام.</Callout>

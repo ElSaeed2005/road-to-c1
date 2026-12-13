@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from '@instinct/files';
 
 const LATIN = /([A-Za-z][A-Za-z0-9&'’./+\-%#]*(?:[ \u00A0]+[A-Za-z0-9/+\-%#&][A-Za-z0-9&'’./+\-%#]*)*)/g;
 
@@ -23,6 +24,14 @@ export function Ar({ text }: { text: string }) {
     }
     out.push('\u200F');
     return <>{out}</>;
+}
+
+/** Shown at the top of every sub-page: a route like #/sources must never look
+    like the home page with its day card missing. */
+export function BackToday() {
+    return <div className="enpl-back">
+        <Link to="/" className="enpl-back-btn">→ مهام النهاردة</Link>
+    </div>;
 }
 
 export function Stats({ items }: { items: { label: string; value: string }[] }) {

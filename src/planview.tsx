@@ -4,7 +4,7 @@ import {
     CHECKPOINTS, DAYS, Day, PHASES, PHASE_LABEL, SKILL_AR, TOTAL, TOTAL_HOURS, ar,
     dayMinutes, isDayDone, longDate, sourceById,
 } from './lib';
-import { Ar, Stats } from './ui';
+import { Ar, BackToday, Stats } from './ui';
 
 function DayRow({ day, today, done, showTheme }: {
     day: Day; today: number; done: Record<string, boolean>; showTheme: boolean;
@@ -55,6 +55,7 @@ function DayRow({ day, today, done, showTheme }: {
 
 export function PlanView({ today, done }: { today: number; done: Record<string, boolean> }) {
     return <>
+        <BackToday />
         <Group label="الخطة" heading={`${ar(TOTAL)} يوم في ٧ شهور ونص`}>
             <Stats items={[
                 { label: 'عدد الأيام', value: `${ar(TOTAL)} يوم` },

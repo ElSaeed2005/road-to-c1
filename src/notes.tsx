@@ -2,12 +2,13 @@ import React from 'react';
 import { ButtonLink, Callout, Caption, Group, NumberedList, Paragraph } from '@instinct/files';
 import { NOTION_TITLE, NOTION_URL } from './config';
 import { DAYS, TOTAL, ar, doneCount, isDayDone, streakOf } from './lib';
-import { Stats } from './ui';
+import { BackToday, Stats } from './ui';
 
 export function NotesView({ today, done }: { today: number; done: Record<string, boolean> }) {
     const finished = DAYS.filter((d) => isDayDone(done, d)).length;
     const streak = streakOf(done, Math.min(Math.max(today, 1), TOTAL));
     return <>
+        <BackToday />
         <Group label="نوشن" heading="صفحة الملاحظات">
             <Paragraph>الصفحة اتعملت واتربطت بحسابك: «{NOTION_TITLE}». كل حاجة هتتدون أو تتكتب بتتكتب فيها، والزرار تحت بيفتحها.</Paragraph>
             {NOTION_URL

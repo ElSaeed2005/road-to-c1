@@ -448,6 +448,7 @@ export function App() {
                 <Route path="/backend" element={<BackendView doneDays={backendDone} />} />
             </Routes>
             <div className="enpl-foot">
+                <Link to="/">النهاردة</Link>
                 <Link to="/plan">الخطة كاملة</Link>
                 <Link to="/sources">المصادر</Link>
                 <Link to="/tools">الأدوات</Link>
