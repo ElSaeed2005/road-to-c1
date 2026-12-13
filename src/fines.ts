@@ -66,6 +66,7 @@ export function absencesInWeek(
         if (day > todayIso) continue; // the future is not an absence yet
         if (track === 'backend' && !BACKEND_WEEKDAYS.includes(weekdayOf(day))) continue;
         scheduled.push(day);
+        if (day === todayIso) continue; // today is still running: not an absence yet
         const row = byDay.get(day);
         const done = row ? (row.tasks_completed ?? (row.tasks_done ? row.tasks_done.length : 0)) : 0;
         if (!done) absences.push(day);
