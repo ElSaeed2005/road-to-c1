@@ -205,15 +205,26 @@ export function App() {
         const ba: Record<string, boolean> = { ...backendAyman };
         let mChanged = false, aChanged = false, bmChanged = false, baChanged = false;
         sync.remote.forEach((r) => {
-            /* a row we just wrote ourselves must not be merged back over a local change */
-            const stamp = sync.stamps[`${r.user_name}|${r.day}|${r.track}`];
-            const remoteAt = r.updated_at ? Date.parse(r.updated_at) : 0;
-            if (stamp && remoteAt && remoteAt <= stamp) return;
             const mineM = r.user_name === PROFILE_NAME.mohamed;
             const mineA = r.user_name === PROFILE_NAME.ayman;
             if (!mineM && !mineA) return;
+            /* an empty row means the day was cleared (on the other device or on the
+               server): drop the cached marks here too, otherwise this device pushes
+               them straight back up and the clear never sticks. */
+            const cleared = !(r.tasks_done || []).length;
+            /* a row we just wrote ourselves must not be merged back over a local change */
+            const stamp = sync.stamps[`${r.user_name}|${r.day}|${r.track}`];
+            const remoteAt = r.updated_at ? Date.parse(r.updated_at) : 0;
+            if (!cleared && stamp && remoteAt && remoteAt <= stamp) return;
             if (r.track === 'backend') {
                 const target = mineM ? bm : ba;
+                if (cleared) {
+                    if (target[r.day]) {
+                        delete target[r.day];
+                        if (mineM) bmChanged = true; else baChanged = true;
+                    }
+                    return;
+                }
                 if (!target[r.day]) {
                     target[r.day] = true;
                     if (mineM) bmChanged = true; else baChanged = true;
@@ -223,6 +234,16 @@ export function App() {
             const day = DAYS.find((d) => d.date === r.day);
             if (!day) return;
             const target = mineM ? m : a;
+            if (cleared) {
+                let hit = false;
+                day.tasks.forEach((_, i) => {
+                    const key = `${day.n}:${i}`;
+                    if (target[key]) { delete target[key]; hit = true; }
+                });
+                if (target[String(day.n)]) { delete target[String(day.n)]; hit = true; }
+                if (hit) { if (mineM) mChanged = true; else aChanged = true; }
+                return;
+            }
             (r.tasks_done || []).forEach((idx) => {
                 const key = `${day.n}:${idx}`;
                 if (!target[key]) {
