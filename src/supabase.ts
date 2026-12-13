@@ -1,5 +1,10 @@
 /* Shared progress between the two people, on Supabase (public REST, publishable key). */
 
+/* Shared sync is OFF until the table has real sign-in: the publishable key is public
+   in this bundle, so the server now refuses anonymous reads and writes on purpose.
+   Checkmarks stay in localStorage on each device meanwhile. */
+export const SHARED_SYNC = false;
+
 export const SUPABASE_URL = 'https://aliawebsdkfsripjuvpy.supabase.co';
 export const SUPABASE_KEY = 'sb_publishable_PnDka9bZrem437ZRmHRm6Q_vRZAqemV';
 

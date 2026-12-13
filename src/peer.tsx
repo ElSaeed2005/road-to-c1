@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { DAYS, END, START, TOTAL, ar } from './lib';
-import { ProgressRow, cairoDate } from './supabase';
+import { ProgressRow, SHARED_SYNC, cairoDate } from './supabase';
 import { absencesInWeek, BACKEND_FREE, BACKEND_WEEKDAYS, ENGLISH_FREE, formatFine, previousWeek, weekOf } from './fines';
 
 const PEOPLE = [
@@ -155,6 +155,16 @@ export function PeerSection({ rows, profile }: { rows: ProgressRow[]; profile: s
     const todayIso = cairoDate();
     const english = useMemo(() => rows.filter((r) => r.track === 'english'), [rows]);
     const nothing = rows.length === 0;
+
+    if (!SHARED_SYNC) {
+        return <section className="enpl-peer" aria-label="الطرف التاني">
+            <div className="enpl-peer-head">
+                <span className="enpl-peer-title">الطرف التاني</span>
+                <span className="enpl-peer-meta">محمد وأيمن · نفس الخطة، تقدم كل واحد لوحده</span>
+            </div>
+            <div className="enpl-peer-empty">المزامنة المشتركة متوقفة مؤقتًا لحد ما نراجع الأمان. علاماتك محفوظة على الجهاز ده ومش هتضيع، والمقارنة والغرامات هترجع لما المزامنة تشتغل تاني.</div>
+        </section>;
+    }
 
     return <section className="enpl-peer" aria-label="الطرف التاني">
         <div className="enpl-peer-head">

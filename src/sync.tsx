@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ProgressRow, fetchProgress, flushQueue, queueRow, readQueue, upsertProgress } from './supabase';
+import { ProgressRow, SHARED_SYNC, fetchProgress, flushQueue, queueRow, readQueue, upsertProgress } from './supabase';
 
-export type SyncStatus = 'loading' | 'synced' | 'saving' | 'offline';
+export type SyncStatus = 'loading' | 'synced' | 'saving' | 'offline' | 'local';
 
 export function clockAr(): string {
     try {
@@ -65,17 +65,20 @@ export function useProgressSync(rows: ProgressRow[], ready: boolean) {
     }, []);
 
     useEffect(() => {
+        if (!SHARED_SYNC) { setStatus('local'); return; }
         if (!ready) return;
         void pull();
     }, [ready, pull]);
 
     useEffect(() => {
+        if (!SHARED_SYNC) return;
         const onOnline = () => { void pull(); };
         window.addEventListener('online', onOnline);
         return () => window.removeEventListener('online', onOnline);
     }, [pull]);
 
     useEffect(() => {
+        if (!SHARED_SYNC) return;
         if (!ready) return;
         const pending = rows.filter((r) => pushed.current[rowKey(r)] !== rowSig(r));
         if (!pending.length) return;

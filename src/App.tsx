@@ -258,7 +258,9 @@ export function App() {
         if (baChanged) setBackendAyman(ba);
     }, [sync.remote, doneMohamed, doneAyman, backendMohamed, backendAyman, savedMohamed.ready, savedAyman.ready, setDoneMohamed, setDoneAyman, setBackendMohamed, setBackendAyman]);
 
-    const syncText = sync.status === 'loading'
+    const syncText = sync.status === 'local'
+        ? 'محفوظ على الجهاز ده · المزامنة المشتركة متوقفة مؤقتًا'
+        : sync.status === 'loading'
         ? 'بيجيب التقدم المشترك…'
         : sync.status === 'saving'
             ? 'بيحفظ على السيرفر…'
