@@ -9,7 +9,7 @@ import { NotesView } from './notes';
 import { AppsView } from './apps';
 import { BackgroundPanel, backgroundUrl } from './backgrounds';
 import { BackendView, isBackendDay } from './backend';
-import { cairoWeekday, type ProgressRow } from './supabase';
+import { SHARED_SYNC, cairoWeekday, type ProgressRow } from './supabase';
 import { readStamps, useProgressSync } from './sync';
 import { PeerSection } from './peer';
 import { TopBar } from './topbar';
@@ -461,7 +461,7 @@ export function App() {
                     ? <TextLink href={DRIVE_URL}>تسجيلاتي على درايف</TextLink>
                     : <span className="enpl-foot-off">تسجيلاتي على درايف · خاص</span>}
             </div>
-            <Closing>الخطة واللينكات اتعملت واتأكدت يوم ١٢ ديسمبر ٢٠٢٦. التقدم محفوظ على الجهاز وبيتزامن بين الجهازين على السيرفر.</Closing>
+            <Closing>{SHARED_SYNC ? 'الخطة واللينكات اتعملت واتأكدت يوم ١٢ ديسمبر ٢٠٢٦. التقدم محفوظ على الجهاز وبيتزامن بين الجهازين على السيرفر.' : 'الخطة واللينكات اتعملت واتأكدت يوم ١٢ ديسمبر ٢٠٢٦. التقدم محفوظ على الجهاز ده لوحده دلوقتي، والمزامنة المشتركة متوقفة مؤقتًا.'}</Closing>
         </div>
     </FileCard>;
 }
