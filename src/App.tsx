@@ -288,7 +288,7 @@ export function App() {
 
     const inRange = today >= 1 && today <= TOTAL;
     const fact = inRange
-        ? `يوم ${today} من ${TOTAL} · ${DAYS[today - 1].dayNum} ${DAYS[today - 1].mon}`
+        ? `يوم ${ar(today)} من ${ar(TOTAL)} · ${ar(DAYS[today - 1].dayNum)} ${DAYS[today - 1].mon}`
         : today > TOTAL ? 'الخطة خلصت' : 'الخطة لسه بادئة';
 
     const readAsDataUrl = (file: File, limitMb: number, done: (url: string) => void) => {
@@ -302,7 +302,12 @@ export function App() {
     };
 
     const extraControls = <>
-        <button type="button" className="enpl-chip" onClick={() => setBgOpen((v) => !v)}>خلفية طبيعية</button>
+        <button
+            type="button"
+            className={`enpl-chip${bgOpen ? ' is-on' : ''}`}
+            aria-expanded={bgOpen}
+            onClick={() => setBgOpen((v) => !v)}
+        >خلفية طبيعية</button>
         <button type="button" className="enpl-chip" onClick={() => customBgInput.current && customBgInput.current.click()}>
             {customBg ? 'تغيير الخلفية الخاصة' : 'خلفية خاصة'}
         </button>
@@ -340,13 +345,21 @@ export function App() {
     return <FileCard lang="ar" dir="rtl">
         <AmbienceOverlay ambience={ambience} />
         <div className="enpl-root">
-            <TopBar onSessionMinutes={setSessionHours}>{extraControls}</TopBar>
+            <TopBar onSessionMinutes={setSessionHours} />
             <Header
                 title="خطة الإنجليزي: من A2 لـ C1"
                 fact={fact}
                 intro={`ساعتين ونص في اليوم، ${ar(TOTAL)} يوم، لحد ${arIsoDate(END)}. كل المصادر فيها مجانية، مفيش حاجة لازم تدفع فيها.`}
             />
-            <section className="enpl-pinned" aria-label="لينكات مثبتة">
+            <nav className="enpl-nav" aria-label="صفحات الخطة">
+                <Link to="/">النهاردة</Link>
+                <Link to="/plan">الخطة كاملة</Link>
+                <Link to="/sources">المصادر</Link>
+                <Link to="/tools">الأدوات</Link>
+                <Link to="/notes">نوشن</Link>
+                <Link to="/backend">الباك اند</Link>
+            </nav>
+            <Route path="/" element={<section className="enpl-pinned" aria-label="لينكات مثبتة">
                 <div className="enpl-pinned-head">
                     <span className="enpl-pinned-title">لينكات مثبتة</span>
                     <span className="enpl-pinned-note">أهم ٤ حاجات بتفتحها كل يوم</span>
@@ -373,7 +386,7 @@ export function App() {
                         <span className="enpl-pin-sub">تسويق وAI</span>
                     </a>
                 </div>
-            </section>
+            </section>} />
             <div className="enpl-controls">
                 <div className="enpl-seg" role="group" aria-label="البروفايل">
                     {PROFILES.map((p) => <button
@@ -385,15 +398,10 @@ export function App() {
                     >{p.name}</button>)}
                 </div>
                 <div className="enpl-controls-end">
+                    {extraControls}
                     <button
                         type="button"
-                        className={`enpl-theme${bgOpen ? ' is-open' : ''}`}
-                        aria-expanded={bgOpen}
-                        onClick={() => setBgOpen((v) => !v)}
-                    >خلفيات</button>
-                    <button
-                        type="button"
-                        className="enpl-theme"
+                        className="enpl-chip enpl-theme"
                         aria-pressed={theme !== 'light'}
                         onClick={() => { if (savedSettings.ready) setTheme(theme === 'light' ? 'dark' : 'light'); }}
                     >{theme === 'light' ? 'وضع دارك' : 'وضع فاتح'}</button>

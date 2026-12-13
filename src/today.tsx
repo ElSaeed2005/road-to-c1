@@ -167,8 +167,8 @@ export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 
             <div className="enpl-hero-top">
                 <div className="enpl-hero-day">
                     <span className="enpl-hero-kicker">يوم</span>
-                    <span className="enpl-hero-num">{day.n}</span>
-                    <span className="enpl-hero-of">من {TOTAL}</span>
+                    <span className="enpl-hero-num">{ar(day.n)}</span>
+                    <span className="enpl-hero-of">من {ar(TOTAL)}</span>
                 </div>
                 <div className="enpl-hero-side">
                     <span className="enpl-hero-phase">{phase ? PHASE_LABEL[day.phase] : ''}</span>
@@ -186,8 +186,6 @@ export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 
                 <div className="enpl-tile"><span>أيام باقية</span><strong>{ar(Math.round(shownLeft))}</strong></div>
             </div>
         </div>
-
-        <Heatmap today={today} done={done} />
 
         <Group label="هدف النهاردة" heading={day.theme}>
             <Paragraph><Ar text={`${day.goal}.`} /> ابدأ من فوق وانزل بالترتيب.</Paragraph>
@@ -224,5 +222,7 @@ export function TodayView({ today, done, saved, toggle, finishDay, extraHours = 
         <Group label="أسبوعك" heading="أيام الأسبوع الحالي">
             <WeekStrip today={today} done={done} />
         </Group>
+
+        <Heatmap today={today} done={done} />
     </>;
 }

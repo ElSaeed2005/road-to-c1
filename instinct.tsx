@@ -52,6 +52,7 @@ export function Link({ to, children, className }: any) {
     return <a
         className={className}
         href={`#${to}`}
+        aria-current={ctx.path === to ? 'page' : undefined}
         onClick={(e: any) => {
             e.preventDefault();
             ctx.go(to);

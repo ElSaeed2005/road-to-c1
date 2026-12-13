@@ -31,8 +31,9 @@
     --enpl-glass-soft: rgb(15 23 42 / 0.35);
     --enpl-line: rgb(255 255 255 / 0.1);
     --enpl-text: #e2e8f0;
-    --enpl-dim: #94a3b8;
-    --enpl-faint: #64748b;
+    --enpl-dim: #a3b1c6;
+    /* #64748b read at ~3.7:1 on the slate cards; this keeps small labels above 4.5:1 */
+    --enpl-faint: #8494ab;
     --enpl-teal: #2dd4bf;
     --enpl-emerald: #34d399;
     --enpl-amber: #fbbf24;
@@ -171,8 +172,7 @@ html.enpl-light, body.enpl-light {
 .file-nav a[aria-current="page"] { color: var(--enpl-text); box-shadow: inset 0 -1px 0 var(--enpl-text); }
 
 /* background picker */
-.enpl-controls-end { display: inline-flex; align-items: center; gap: 8px; }
-.enpl-theme.is-open { color: var(--enpl-teal); border-color: rgb(45 212 191 / 0.45); }
+.enpl-controls-end { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 .enpl-bgpanel {
     margin: -8px 0 18px;
     padding: 14px 16px 16px;
@@ -694,8 +694,6 @@ body.enpl-light .enpl-topbar { background: rgb(255 255 255 / 0.9); }
 
 /* ---------- experience: ambience overlay, panel, focus + comfort modes ---------- */
 .enpl-hidden-input { display: none; }
-.enpl-topbar { flex-wrap: wrap; }
-.enpl-topbar-extra { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--enpl-line); }
 .enpl-chip {
     border: 1px solid var(--enpl-line); background: var(--enpl-glass-soft); color: var(--enpl-dim);
     font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer;
@@ -799,8 +797,7 @@ body.enpl-comfort .enpl-root { filter: saturate(0.92); }
 
 @media (max-width: 560px) {
     .enpl-exp { inset-inline: 10px; width: auto; top: auto; bottom: 12px; max-height: 68vh; overflow: auto; }
-    .enpl-topbar-extra { gap: 5px; }
-    .enpl-chip { font-size: 10px; padding: 5px 9px; }
+    .enpl-chip { font-size: 11.5px; padding: 6px 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .enpl-amb-layer { animation: none !important; }
@@ -989,3 +986,142 @@ body.enpl-light .enpl-logo-sub { color: #475569; }
 }
 .enpl-back-btn:hover { background: rgb(45 212 191 / 0.18); border-color: rgb(45 212 191 / 0.55); }
 .enpl-light .enpl-back-btn { color: #0f766e; background: rgb(13 148 136 / 0.1); border-color: rgb(13 148 136 / 0.3); }
+
+/* ---------------------------------------------------------------
+   Readability pass (Dec 2026)
+   - Arabic is a joined script: tracking and monospace break the
+     letters apart, so every Arabic label goes back to Cairo with
+     no letter-spacing. Mono stays for digits, levels and the clock.
+   - Nothing under 11px; reading text at 15px.
+   --------------------------------------------------------------- */
+.enpl-root h1, .enpl-root h2, .enpl-root h3,
+.enpl-root .file-title, .enpl-root .file-heading { letter-spacing: 0 !important; }
+
+.enpl-root .enpl-hero-kicker, .enpl-root .enpl-tile span, .enpl-root .enpl-quote-src,
+.enpl-root .enpl-foot a, .enpl-root .enpl-foot-off, .enpl-root .enpl-min, .enpl-root .enpl-skill,
+.enpl-root .enpl-badge, .enpl-root .enpl-pill-day, .enpl-root .enpl-pill-state, .enpl-root .enpl-month,
+.enpl-root .enpl-price, .enpl-root .enpl-app-lab, .enpl-root .enpl-day-n,
+.enpl-root .enpl-pinned-title, .enpl-root .enpl-pin-kicker, .enpl-root .enpl-backend-kicker,
+.enpl-root .enpl-heat-meta, .enpl-root .enpl-heat-count, .enpl-root .enpl-exp-label,
+.enpl-root .enpl-bgpanel-title, .enpl-root .enpl-peer-week-range, .enpl-root .enpl-peer-tag, .enpl-root .enpl-heat-mcell span,
+.enpl-root .file-label, .enpl-root .file-fact {
+    font-family: "Cairo", "Segoe UI", Tahoma, sans-serif !important;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* label sizes */
+.enpl-root .file-label { font-size: 12px; font-weight: 700; }
+.enpl-root .file-label::before { font-family: "JetBrains Mono", ui-monospace, monospace !important; font-size: 11px; }
+.enpl-root .file-fact { font-size: 13px; }
+.enpl-root .enpl-pinned-title { font-size: 13px; color: var(--enpl-dim); }
+.enpl-root .enpl-pinned-note { font-size: 12px; }
+.enpl-root .enpl-pin-kicker { font-size: 11.5px; }
+.enpl-root .enpl-pin-sub { font-size: 12px; }
+.enpl-root .enpl-quote-src { font-size: 12px; margin-top: 4px; }
+.enpl-root .enpl-hero-kicker { font-size: 13px; font-weight: 700; }
+.enpl-root .enpl-hero-of { font-size: 13px; }
+.enpl-root .enpl-hero-phase { font-size: 13px; }
+.enpl-root .enpl-hero-date { font-size: 12.5px; }
+.enpl-root .enpl-tile span { font-size: 12px; font-weight: 700; }
+.enpl-root .enpl-skill { font-size: 11px; padding: 1px 9px; }
+.enpl-root .enpl-min { font-size: 12px; }
+.enpl-root .enpl-tasktitle { font-size: 16px; }
+.enpl-root .enpl-detail { font-size: 15px; }
+.enpl-root .enpl-links { font-size: 13px; gap: 6px 16px; }
+.enpl-root .enpl-track-meta { font-size: 12px; }
+.enpl-root .enpl-pill-day { font-size: 11px; }
+.enpl-root .enpl-pill-num { font-size: 16px; }
+.enpl-root .enpl-pill-state { font-size: 11px; }
+.enpl-root .enpl-badge { font-size: 11px; }
+.enpl-root .enpl-month { font-size: 13px; font-weight: 800; color: var(--enpl-dim); }
+.enpl-root .enpl-day-n { font-size: 13px; }
+.enpl-root .enpl-day-date, .enpl-root .enpl-day-link { font-size: 13px; }
+.enpl-root .enpl-daytasks li { font-size: 13px; }
+.enpl-root .enpl-cp-date { font-size: 12.5px; }
+.enpl-root .enpl-lv { font-size: 11px; }
+.enpl-root .enpl-stat dt { font-size: 12px; }
+.enpl-root .enpl-app-lab, .enpl-root .enpl-price { font-size: 12px; }
+.enpl-root .enpl-backend-kicker { font-size: 11.5px; }
+.enpl-root .enpl-backend-day { font-size: 12px; }
+.enpl-root .enpl-heat-title { font-size: 15px; }
+.enpl-root .enpl-heat-meta, .enpl-root .enpl-heat-count { font-size: 11.5px; }
+.enpl-root .enpl-heat-days span, .enpl-root .enpl-heat-mcell span, .enpl-root .enpl-heat-legend { font-size: 10px; }
+.enpl-root .enpl-exp-label, .enpl-root .enpl-bgpanel-title { font-size: 11.5px; }
+.enpl-root .enpl-bgopt > span { font-size: 11px; }
+.enpl-root .enpl-peer-stats span, .enpl-root .enpl-peer-week-range { font-size: 11px; }
+.enpl-root .enpl-peer-tag { font-size: 10.5px; }
+.enpl-root .enpl-peer-meta, .enpl-root .enpl-peer-empty, .enpl-root .enpl-peer-rule { font-size: 12px; }
+.enpl-root .enpl-peer-table th { font-size: 11.5px; }
+.enpl-root .enpl-peer-table { font-size: 12.5px; }
+.enpl-root .enpl-sync { font-size: 12px; margin: 0 0 18px; }
+.enpl-root .file-caption { font-size: 12.5px; }
+.enpl-root .file-closing { font-size: 12px; }
+.enpl-root .enpl-topbar-date { font-size: 12px; }
+
+/* sticky bar: one row only, the ambience chips moved under the header */
+.enpl-topbar { flex-wrap: nowrap; padding: 10px 16px; }
+.enpl-topbar-clock { font-size: 24px; }
+
+/* settings row: profile on one side, small chips on the other */
+.enpl-controls { margin: 0 0 10px; align-items: center; }
+.enpl-root .enpl-theme { font-size: 11.5px; padding: 6px 12px; min-height: 30px; border-radius: 999px; }
+
+/* page tabs */
+.enpl-nav {
+    display: flex; gap: 4px; margin: 0 0 22px; padding: 4px;
+    overflow-x: auto; scrollbar-width: none;
+    background: var(--enpl-glass-soft); border: 1px solid var(--enpl-line);
+    border-radius: 14px; backdrop-filter: blur(8px);
+}
+.enpl-nav::-webkit-scrollbar { display: none; }
+.enpl-root .enpl-nav a {
+    flex: 0 0 auto; padding: 8px 16px; border-radius: 10px;
+    font-size: 14px; font-weight: 700; line-height: 1.5; white-space: nowrap;
+    color: var(--enpl-dim); transition: background 160ms ease, color 160ms ease;
+}
+.enpl-root .enpl-nav a:hover { color: var(--enpl-text); background: rgb(148 163 184 / 0.08); }
+.enpl-root .enpl-nav a[aria-current="page"] { color: var(--enpl-teal); background: rgb(45 212 191 / 0.14); }
+.enpl-light .enpl-nav a[aria-current="page"] { background: rgb(13 148 136 / 0.1); }
+body.enpl-has-bg.enpl-light .enpl-nav { background: rgb(255 255 255 / 0.96); }
+body.enpl-focus .enpl-nav { display: none; }
+
+/* header sits closer to what follows */
+.file-header { margin-bottom: 18px; padding-bottom: 18px; }
+.enpl-pinned { margin: 0 0 18px; }
+
+/* history map now sits after the week strip */
+.enpl-heat { margin: 34px 0 0; }
+
+/* footer: readable links, no tracking */
+.enpl-foot { gap: 10px 20px; }
+.enpl-root .enpl-foot a, .enpl-root .enpl-foot-off { font-size: 13px; }
+
+@media (max-width: 560px) {
+    .enpl-topbar { padding: 8px 12px; }
+    .enpl-topbar-clock { font-size: 19px; }
+    .enpl-topbar-date { font-size: 11px; }
+    .enpl-logo-text { display: none; }
+    .enpl-topbar-btn { min-height: 36px; }
+    .enpl-controls { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+    .enpl-controls-end { min-width: 0; max-width: calc(100% + 40px); }
+    .enpl-controls-end { justify-content: flex-start; }
+    .enpl-seg { align-self: flex-start; }
+    .enpl-root .enpl-nav a { padding: 8px 13px; font-size: 13.5px; }
+    .enpl-tasktitle { font-size: 15px; }
+    .enpl-task { padding: 14px; }
+    .file-card { padding-top: 14px; }
+}
+@media (max-width: 460px) {
+    .enpl-pinned-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .enpl-pin { padding: 11px 12px; }
+    .enpl-root .enpl-pin-label { font-size: 13.5px; }
+    .enpl-root .enpl-pin-sub { font-size: 11px; }
+}
+.enpl-root .file-title { text-wrap: balance; }
+@media (max-width: 560px) {
+    .enpl-controls-end { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding-inline: 20px; }
+    .enpl-controls-end::-webkit-scrollbar { display: none; }
+    .enpl-controls-end .enpl-chip { flex: 0 0 auto; white-space: nowrap; }
+}
+body.enpl-light .enpl-logo-word { background: linear-gradient(to left, #0d9488, #0891b2, #4f46e5); -webkit-background-clip: text; background-clip: text; filter: none; }
