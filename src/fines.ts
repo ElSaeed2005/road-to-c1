@@ -43,6 +43,8 @@ export function weekdayOf(day: string): number {
 export type AbsenceResult = {
     absences: string[];
     scheduled: string[];
+    /** days whose date is today: still running, so neither done nor an absence */
+    pending: string[];
     fine: number;
     allowed: number;
 };
@@ -61,19 +63,20 @@ export function absencesInWeek(
 
     const scheduled: string[] = [];
     const absences: string[] = [];
+    const pending: string[] = [];
     for (const day of planDays) {
         if (day < week.start || day > week.end) continue;
         if (day > todayIso) continue; // the future is not an absence yet
         if (track === 'backend' && !BACKEND_WEEKDAYS.includes(weekdayOf(day))) continue;
         scheduled.push(day);
-        if (day === todayIso) continue; // today is still running: not an absence yet
+        if (day === todayIso) { pending.push(day); continue; } // today is still running
         const row = byDay.get(day);
         const done = row ? (row.tasks_completed ?? (row.tasks_done ? row.tasks_done.length : 0)) : 0;
         if (!done) absences.push(day);
     }
 
     const extra = Math.max(0, absences.length - allowed);
-    return { absences, scheduled, fine: extra * FINE_STEP, allowed };
+    return { absences, scheduled, pending, fine: extra * FINE_STEP, allowed };
 }
 
 export function formatFine(value: number): string {

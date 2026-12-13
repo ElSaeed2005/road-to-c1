@@ -100,10 +100,10 @@ function WeekTable({ rows, label, todayIso }: { rows: ProgressRow[]; label: stri
         const be = absencesInWeek(mine, target, 'backend', ALL_DAYS, todayIso);
         return {
             name: p.name,
-            enDone: en.scheduled.length - en.absences.length,
+            enDone: en.scheduled.length - en.absences.length - en.pending.length,
             enScheduled: en.scheduled.length,
             enAbsent: en.absences.length,
-            beDone: be.scheduled.length - be.absences.length,
+            beDone: be.scheduled.length - be.absences.length - be.pending.length,
             beScheduled: be.scheduled.length,
             beAbsent: be.absences.length,
             fine: en.fine + be.fine,
