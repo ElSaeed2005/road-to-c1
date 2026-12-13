@@ -23,6 +23,8 @@ const PROFILES = [
 /* user_name in Supabase is english: the table has a check constraint on these two values. */
 const PROFILE_NAME: Record<string, string> = { mohamed: 'mohamed', ayman: 'ayman' };
 
+const BUILD_ID: string = typeof window !== 'undefined' ? ((window as any).__ENPL_BUILD__ || '') : '';
+
 export function App() {
     const [today, setToday] = useState<number>(() => dayIndex(todayISO()));
     useEffect(() => {
@@ -454,6 +456,7 @@ export function App() {
                 <Link to="/tools">الأدوات</Link>
                 <Link to="/notes">نوشن</Link>
                 <Link to="/backend">الباك اند</Link>
+                {BUILD_ID ? <span className="enpl-foot-off">نسخة {BUILD_ID}</span> : null}
                 <TextLink href={YALLA_URL}>{YALLA_LABEL}</TextLink>
                 {BACKEND_NOTION_URL
                     ? <TextLink href={BACKEND_NOTION_URL}>ملف الباك اند</TextLink>
